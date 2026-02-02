@@ -1,0 +1,151 @@
+/* STATUS BARS */
+.mood-bar {
+    position: absolute;
+    top: 29%;
+    left: 20%;
+    width: 60%;
+    height: 12%;
+    background-color: #9FA46C;
+    filter: brightness(1.1);
+    z-index: 1;
+}
+
+/* Progress Bar and Icons */
+.status-bar-food,
+.status-bar-thirst,
+.status-bar-happiness,
+.status-bar-smartness,
+.status-bar-sport{
+    width: 100%;
+    height: 20%;
+    overflow: hidden;
+}
+
+.progress-bar {
+    position: absolute;
+    display: flex;
+    justify-content: space-between;
+    top: -0.5%;
+    left: -0.5%;
+    width: 8.5%;
+    height: 6%;
+    gap: 2px;
+    z-index: 20;
+}
+
+.progress-part {
+    width: 100%;
+    height: 100%;
+    background-color: #999999;
+}
+
+.progress-part.filled {
+    background-color: black;
+}
+
+.image-side .food-icon {
+    position: absolute;
+    top: 31%;
+    left: 25%;
+    width: 7%;
+    height: 7%;
+    z-index: 10;
+}
+
+.status-bar-food {
+    position: absolute;
+    top: 39%;
+    left: 25%;
+}
+
+.image-side .drink-icon {
+    position: absolute;
+    top: 30%;
+    left: 35%;
+    width: 7.5%;
+    height: 8%;
+    z-index: 10;
+}
+
+.status-bar-thirst {
+    position: absolute;
+    top: 39%;
+    left: 35%;
+}
+
+.image-side .happy-icon {
+    position: absolute;
+    top: 31.5%;
+    left: 46%;
+    width: 6%;
+    height: 6%;
+    z-index: 10;
+}
+
+.status-bar-happiness {
+    position: absolute;
+    top: 39%;
+    left: 45.5%;
+}
+
+.image-side .smart-icon {
+    position: absolute;
+    top: 30.5%;
+    left: 57%;
+    width: 7%;
+    height: 7.5%;
+    z-index: 10;
+}
+
+.status-bar-smartness {
+    position: absolute;
+    top: 39%;
+    left: 57%;
+}
+
+.image-side .sport-icon {
+    position: absolute;
+    top: 31.5%;
+    left: 69%;
+    width: 6%;
+    height: 6%;
+    z-index: 10;
+}
+
+.status-bar-sport{
+    position: absolute;
+    top: 39%;
+    left: 68%;
+}
+
+/* Progress Bars and Icons END*/
+
+
+.image-side .shop-icon {
+    position: absolute;
+    top: 68%;
+    left: 25%;
+    width: 6.5%;
+    height: 6.5%;
+    z-index: 10;
+}
+
+.shop-icon:hover{
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.image-side .closet-icon {
+    position: absolute;
+    top: 68%;
+    left: 70%;
+    width: 6.5%;
+    height: 6.5%;
+    z-index: 10;
+}
+
+.closet-icon:hover{
+    transform: scale(1.2);
+    cursor: pointer;
+}
+/* STATUS BARS END*/

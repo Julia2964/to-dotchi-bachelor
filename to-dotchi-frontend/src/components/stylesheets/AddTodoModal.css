@@ -1,0 +1,105 @@
+/* ADD TO-DO */
+.custom-select,
+ion-input.custom-select,
+ion-select.custom-select {
+    --background: var(--pink-bg);
+    --border-color: transparent;
+    --color: black;
+    --placeholder-color: grey;
+    border-radius: 16px !important;
+    padding-left: 12px;
+    padding-right: 12px;
+    font-family: 'Silkscreen', sans-serif;
+    font-size: 1rem;
+    transition: color 0.2s ease;
+}
+
+ion-input.custom-select input::placeholder {
+    color: grey;
+    font-family: 'Silkscreen', sans-serif;
+}
+
+ion-select.custom-select.select-placeholder::part(text) {
+    color: grey;
+    font-family: 'Silkscreen', sans-serif;
+}
+
+ion-input.custom-select,
+ion-select.custom-select {
+    --border-radius: 16px;
+}
+
+.compact-modal {
+    --width: 90%;
+    --max-width: 500px;
+    --height: 750px;
+    --border-radius: 16px;
+    --background: white;
+    --box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+ion-datetime {
+    margin-left: auto;
+    margin-right: auto;
+    --background: var(--pink-bg);
+    border: 2px dashed var(--blue-dark);
+    border-radius: 12px;
+    padding: 10px;
+    font-family: 'Silkscreen', sans-serif;
+}
+
+.compact-add {
+    --background: var(--blue-dark);
+    --color: white;
+    font-weight: bold;
+    border-radius: 10px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+ion-range {
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    --bar-background: var(--blue-light);
+    --bar-background-active: var(--blue-dark);
+    --bar-height: 8px;
+    --bar-border-radius: 8px;
+    --knob-background: var(--pink-main);
+    --knob-size: 30px;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding: 0 10px;
+    font-size: 0.9rem;
+    color: var(--pink-main);
+}
+/* ADD TO-DO END*/
+
+
+
+
+/* SHARED PROPS WITH HISTORY MODAL */
+.modal-toolbar {
+    --background: #f9f9f9;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-title {
+    font-family: 'Silkscreen', sans-serif;
+    font-size: 1.4rem;
+    color: var(--pink-main);
+    text-align: center;
+}
+
+.compact-content {
+    background-color: white;
+}
+
+ion-input.compact-input input::placeholder {
+    font-family: sans-serif;
+}
+/* SHARED PROPS WITH HISTORY MODAL END*/

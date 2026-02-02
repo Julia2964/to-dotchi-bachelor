@@ -1,0 +1,7 @@
+{
+  "name": "to-dotchi",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}

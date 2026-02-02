@@ -1,0 +1,29 @@
+stages:          # List of stages for jobs, and their order of execution
+  - build
+
+#backend job
+build_backend:
+  stage: build
+  image: maven:3.9-eclipse-temurin-17
+  script:
+    - cd to-dotchi-backend
+    - mvn clean package -DskipTests
+    - echo "backend compile complete"
+  artifacts: # provides .jar-file to download in gitlab
+    paths:
+      - to-dotchi-backend/target/*.jar
+    expire_in: 1 week
+
+# frontend job
+build_frontend:
+  stage: build
+  image: node:20
+  script:
+    - cd to-dotchi-frontend
+    - npm ci
+    - npm run build
+    - echo "frontend compile complete"
+  artifacts: # provides dist folder to download in gitlab
+    paths:
+      - to-dotchi-frontend/dist/
+    expire_in: 1 week

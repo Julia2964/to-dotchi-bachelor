@@ -1,0 +1,212 @@
+/* SHOP */
+/*Coin Display Shop*/
+.coin-display-shop{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 16px;
+    background-color: rgba(130, 209, 232, 0.39);
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+.coin-icon{
+    width: 36px;
+    height: 36px;
+    display: block;
+}
+
+.coin-amount{
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.shop-modal {
+    --height: 90vh;
+    --width: 1000px;
+    --background: #fff0f5;
+    --border-radius: 20px;
+}
+
+.shop-title {
+    font-family: 'Silkscreen', sans-serif;
+    font-size: 2.5rem;
+    color: var(--pink-main);
+    text-shadow: 1px 1px 0 var(--blue-dark);
+    text-align: center;
+    padding: 10px;
+}
+
+.shop-content {
+    background-color: #fff0f5;
+}
+
+.shop-background {
+    width: 100%;
+    max-width: 970px;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url('../../../public/sprites/shop.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 0 auto;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+/* Item display */
+.shop-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    gap: 20px;
+    justify-items: center;
+    overflow-y: auto;
+    padding-right: 8px;
+
+}
+
+.shop-item {
+    width: 225px;
+    height: 225px;
+    background-color: #ffffe0;
+    border: 2px solid var(--blue-dark);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 4px 8px rgba(255, 182, 193, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.shop-item:hover {
+    transform: scale(1.05);
+}
+
+.shop-item-image {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin-top: 4px;
+}
+
+.shop-item-info {
+    font-size: 0.9rem;
+}
+
+.shop-item-info h3 {
+    font-size: 1.25rem;
+    margin: 0;
+    color: var(--pink-main);
+}
+
+.shop-item p {
+    font-size: 1.25rem;
+    margin: 0;
+    color: var(--pink-main);
+}
+
+.shop-category {
+    font-size: 0.85rem;
+    color: #999;
+    margin: 2px 0;
+}
+
+.shop-cost {
+    font-weight: bold;
+    color: var(--yellow);
+    text-shadow: 1px 1px 0 var(--pink-main);
+    margin: 4px 0;
+}
+
+
+.shop-toggle-buttons ion-segment {
+    --background: #fff0f5;
+    --indicator-color: var(--yellow);
+    --border-radius: 12px;
+    padding: 4px;
+}
+
+.shop-toggle-buttons ion-segment-button {
+    --color: #F36F79;
+    --color-checked: #F36F79;
+    --background-checked: var(--yellow);
+    font-family: 'Silkscreen', sans-serif;
+    font-size: 1rem;
+    text-transform: uppercase;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+    padding: 6px 12px;
+}
+
+.shop-toggle-buttons ion-label {
+    padding: 4px;
+    font-size: 1rem;
+}
+
+.buy-button {
+    --background: var(--blue-dark);
+    --color: var(--yellow);
+    --border-radius: 12px;
+    font-family: 'Silkscreen', sans-serif;
+    font-size: 0.9rem;
+    padding: 6px 12px;
+    text-transform: uppercase;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.buy-button:hover {
+    transform: scale(1.05);
+    --color: var(--pink-main);
+}
+/* MEDIA FORMAT */
+@media (max-width: 600px), (orientation: portrait) {
+
+    .shop-toggle-buttons {
+        flex-direction: column;
+        gap: 0.5rem;
+        display: flex;
+        justify-content: center;
+        margin: 12px 0;
+    }
+
+    .shop-toggle-buttons ion-label {
+        padding: 0;
+        width: 40px;
+        height: 40px;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        display: inline-block;
+        text-indent: -9999px; /* hide text */
+    }
+
+    .shop-toggle-buttons ion-segment-button[value="food"] ion-label {
+        background-image: url('/sprites/drinks/coffee.png');
+        position: absolute;
+        width: 50px;
+        height: 50px;
+        margin-top: +18px;
+    }
+
+    .shop-toggle-buttons ion-segment-button[value="clothing"] ion-label {
+        background-image: url('/sprites/clothes/shirt_heart.png');
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        margin-top: -8px;
+    }
+
+    .shop-toggle-buttons ion-segment-button[value="utilities"] ion-label {
+        position: absolute;
+        background-image: url('/sprites/fun/ball.png');
+    }
+}
+
+/* SHOP END */

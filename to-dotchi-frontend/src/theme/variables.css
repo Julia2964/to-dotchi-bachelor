@@ -1,0 +1,18 @@
+/* For information on how to create your own theme, please see:
+http://ionicframework.com/docs/theming/ */
+:root {
+    --ion-color-primary: #82d1e8;
+    --ion-color-primary-rgb: 64, 224, 208;
+    --ion-color-primary-contrast: #ffffff;
+    --ion-color-primary-contrast-rgb: 255, 255, 255;
+    --ion-color-primary-shade: #38c0b8;
+    --ion-color-primary-tint: #5ee8dc;
+    --pink-main: #F36F79;
+    --pink-light: #ffc8dd;
+    --pink-dark: #ff8fab;
+    --pink-border: #ffafcc;
+    --pink-bg: #fceff1;
+    --blue-light: #BDEAF4;
+    --blue-dark: #82D1E8;
+    --yellow: #FDE68A;
+}

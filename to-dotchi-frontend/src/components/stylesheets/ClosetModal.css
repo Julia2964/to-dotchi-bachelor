@@ -1,0 +1,79 @@
+/* CLOSET */
+.closet-background{
+    width: 100%;
+    max-width: 970px;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url('../../../public/sprites/shop.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 0 auto;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.closet-item-image {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    margin-top: 4px;
+}
+.closet-toggle-buttons ion-segment {
+    --background: #fff0f5;
+    --indicator-color: var(--yellow);
+    --border-radius: 12px;
+    padding: 4px;
+}
+
+.closet-toggle-buttons ion-segment-button {
+    --color: #F36F79;
+    --color-checked: #F36F79;
+    --background-checked: var(--yellow);
+    font-family: 'Silkscreen', sans-serif;
+    font-size: 1rem;
+    text-transform: uppercase;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+    padding: 6px 12px;
+}
+
+/* MEDIA FORMAT */
+@media (max-width: 600px), (orientation: portrait) {
+
+    .closet-toggle-buttons ion-label {
+        padding: 0;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        display: inline-block;
+        text-indent: -9999px; /* hide text */
+    }
+
+    .closet-toggle-buttons ion-segment-button[value="hat"] ion-label {
+        background-image: url('/sprites/clothes/hat_cap.png');
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        margin-top: +45px;
+    }
+
+    .closet-toggle-buttons ion-segment-button[value="shirt"] ion-label {
+        background-image: url('/sprites/clothes/shirt_heart.png');
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        margin-top: -8px;
+    }
+
+    .closet-toggle-buttons ion-segment-button[value="trousers"] ion-label {
+        background-image: url('/sprites/clothes/trouser_cargo.png');
+        position: absolute;
+        width: 70px;
+        height: 70px;
+        margin-top: -34px;
+    }
+}
+
+
+/* CLOSET END */

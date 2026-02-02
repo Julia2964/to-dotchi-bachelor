@@ -1,0 +1,94 @@
+/* TO-DO LIST */
+.todo-title {
+    font-family: 'Silkscreen', sans-serif;
+    font-size: clamp(1.75rem, 3vw, 3rem);
+    color: var(--pink-main);
+    text-shadow: 1px 1px 0 white;
+    margin: 0;
+}
+
+.todo-side {
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: unset;
+    flex: none;
+    display: flex;
+    height: 100%;
+}
+
+.image-side,
+.todo-side {
+    flex: 1 1 50%;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.todo-list {
+    border: 3px solid var(--pink-border);
+    border-radius: 20px;
+    padding: 20px;
+    background-color: #fff0f5;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 100%;
+    margin-top: 1rem;
+    max-height: 500px;
+    width: 100%;
+    overflow-y: auto;
+}
+
+.todo-list ion-item {
+    --background: transparent;
+    border: 2px solid var(--blue-dark);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    padding: 12px;
+    background-color: #ffffe0;
+    transition: transform 0.2s ease;
+}
+
+.todo-list ion-item:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 8px rgba(255, 182, 193, 0.2);
+}
+
+.todo-list ion-label {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--pink-main);
+}
+
+.todo-list ion-checkbox {
+    --checkbox-background: var(--blue-dark);
+    --checkbox-border-color: var(--pink-main);
+    --checkbox-size: 24px;
+    --checkmark-color: white;
+    --border-radius: 6px;
+}
+
+ion-checkbox.checkbox-checked {
+    --checkbox-background: var(--yellow);
+    --checkbox-border-color: var(--pink-main);
+    --checkmark-color: var(--pink-main);
+}
+
+/*Coin Display ToDos*/
+.coin-icon-todo {
+    width: 18px;
+    height: 18px;
+}
+
+.coin-amount-todo {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--pink-main);
+    text-shadow: 1px 1px 0 var(--blue-dark);
+}
+
+.todo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    position: relative;
+}
+/* TO-DO LIST END*/
