@@ -15,7 +15,8 @@ public class WebConfig implements WebMvcConfigurer {
     /**
      * Configures CORS mappings for the application.
      * <p>
-     * This method allows requests from "http://localhost:8100" with any header
+     * This method allows requests from "http://localhost:8100"(Docker) and
+     * "http://localhost:5173" (Vite dev server) with any header
      * Supports common HTTP methods.
      * Credentials such as cookies or authorization headers are also permitted.
      *
@@ -25,7 +26,7 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-                .allowedOrigins("http://localhost:8080")
+                .allowedOrigins("http://localhost:8080", "http://localhost:5173")
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                 .allowedHeaders("*")
                 .allowCredentials(true);
