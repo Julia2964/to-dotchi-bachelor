@@ -19,7 +19,7 @@ class DemoApplicationTests {
 
 	@Test
 	void homeResponse() {
-		String body = this.restTemplate.getForObject("/", String.class);
+		String body = this.restTemplate.getForObject("/hello", String.class);
 		assertEquals("Spring is here!", body);
 	}
 }

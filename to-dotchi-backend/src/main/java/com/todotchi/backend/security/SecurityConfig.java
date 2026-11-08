@@ -38,7 +38,7 @@ public class SecurityConfig {
                 .csrf().disable()
                 .authorizeHttpRequests(auth -> auth
                         .antMatchers(
-                                "/", "/index.html", "/login", "/home", "/static/**", "/assets/**", "/favicon.ico",
+                                "/", "/index.html", "/login", "/home", "/hello", "/static/**", "/assets/**", "/favicon.ico",
                                 "/api/shop/item", "/api/account/login", "/sprites/**", "/icons/**",
                                 "/v3/api-docs/**",
                                 "/swagger-ui/**",
