@@ -1,9 +1,6 @@
 import { ClosetItem, ClosetCategory } from '../models/types';
 import { env } from '../env';
 
-
-const token = localStorage.getItem("token");
-
 /**
  * fetches all shop items that were bought and saved in closet
  * to display in closet modal

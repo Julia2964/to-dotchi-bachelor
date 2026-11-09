@@ -1,8 +1,6 @@
 import {Item} from '../models/types';
 import { env } from '../env';
 
-const token = localStorage.getItem("token");
-
 /**
  * Asynchronous function to fetch a list of items from the server API.
  * Sends a GET request to the specified endpoint and processes the response.

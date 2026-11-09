@@ -4,11 +4,7 @@ import {
     IonPage,
     IonContent,
     IonInput,
-    IonButton,
-    IonHeader,
-    IonTitle,
-    IonToolbar,
-    IonText
+    IonButton
 } from '@ionic/react';
 
 import './stylesheets/Login.css'; // Reuse the same design!
@@ -19,7 +15,7 @@ import { useHistory } from 'react-router-dom';
 const Register: React.FC = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [errorMessage, setErrorMessage] = useState('');
+    const [, setErrorMessage] = useState('');
     const [showAlert, setShowAlert] = useState(false);
     const history = useHistory();
 
@@ -29,7 +25,7 @@ const Register: React.FC = () => {
             await createUserWithEmailAndPassword(auth, email, password);
             console.log("Registration successful!");
             history.push('/login');
-        } catch (error: any) {
+        } catch (error) {
             console.error("Error during registration:", error);
             setErrorMessage(error.message);
             setShowAlert(true);

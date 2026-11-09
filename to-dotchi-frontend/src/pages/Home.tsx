@@ -1,4 +1,4 @@
-import {IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonButton} from '@ionic/react';
+import {IonContent, IonHeader, IonPage, IonToolbar, IonButton} from '@ionic/react';
 import React, {useEffect, useState} from 'react';
 import {fetchToDotchiFromAPI } from '../api/toDotchiService';
 import {handleBuyClothes, handleBuyUtilities} from '../api/shopService';

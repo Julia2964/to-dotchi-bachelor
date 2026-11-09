@@ -12,8 +12,7 @@ import {
     IonItem,
     IonDatetime,
     IonSelect,
-    IonSelectOption,
-    IonLabel
+    IonSelectOption
 } from '@ionic/react';
 import {useState} from "react";
 import {addTodo} from "../api/todoService";
@@ -66,7 +65,7 @@ const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd}) =>
             await addTodo({ title, dueDate, category, workload });
             await onAdd();
             onClose();
-        } catch (error) {
+        } catch {
             setAlertMessage("Fehler beim Speichern des To-Dos.");
             setShowAlert(true);
         }

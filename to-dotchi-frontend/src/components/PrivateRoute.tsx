@@ -1,6 +1,5 @@
-import React, {Component} from "react";
+import React from "react";
 import {Route, Redirect, RouteProps} from "react-router-dom";
-import {auth} from "../firebaseConfig";
 import {useAuth} from "./AuthContext";
 
 /**

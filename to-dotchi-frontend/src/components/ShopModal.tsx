@@ -3,7 +3,6 @@ import {IonButton, IonContent, IonHeader, IonLabel, IonModal, IonSegment, IonSeg
 import {Item, Category, ClosetItem} from '../models/types';
 import '../theme/global.css'
 import { handleBuyClothes, handleBuyUtilities} from '../api/shopService';
-import {fetchToDotchiFromAPI} from "../api/toDotchiService";
 
 interface ShopModalProps {
     isOpen: boolean;
@@ -31,7 +30,7 @@ const ShopModal: React.FC<ShopModalProps> = ({
                                                  triggerEatFace,
                                                  triggerDrinkFace
                                              }) => {
-    const [errorMessage, setErrorMessage] = useState<string | null>(null);
+    const [, setErrorMessage] = useState<string | null>(null);
     const [present] = useIonAlert();
     const [localClosetItems, setLocalClosetItems] = useState<ClosetItem[]>(closetItems);
 
@@ -66,7 +65,7 @@ const ShopModal: React.FC<ShopModalProps> = ({
 
         if (!result || !result.success) {
             let header = 'Error while buying';
-            let message = result.message || "Unknown error while buying.";
+            const message = result.message || "Unknown error while buying.";
 
             const msgLower = message.toLowerCase();
 
