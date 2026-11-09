@@ -86,7 +86,7 @@ const Home: React.FC = () => {
     }, []);
 
     const handleBuy = async (item: Item): Promise<{ success: boolean; message?: string }> => {
-        if (item.category == 'hat' || 'trousers' || 'shirt'){
+        if (item.category === 'hat' || item.category === 'trousers' || item.category === 'shirt') {
             return await handleBuyClothes(item);
         } else {
             return await handleBuyUtilities(item);
