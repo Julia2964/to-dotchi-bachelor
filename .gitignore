@@ -1,4 +1,4 @@
-/target/
+target/
 !to-dotchi-backend/.mvn/wrapper/maven-wrapper.jar
 
 ### STS ###

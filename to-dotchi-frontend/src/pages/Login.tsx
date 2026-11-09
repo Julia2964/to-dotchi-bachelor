@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import {IonAlert, IonPage, IonContent, IonInput, IonButton, IonHeader, IonTitle, IonToolbar, IonText} from '@ionic/react';
+import {IonAlert, IonPage, IonContent, IonInput, IonButton} from '@ionic/react';
 
 import { signInWithEmailAndPassword, setPersistence, browserSessionPersistence } from "firebase/auth";
 import './stylesheets/Login.css';
@@ -11,10 +11,10 @@ import { env } from '../env';
 const Login: React.FC = () => {
     const [mail, setEmail] = useState(''); //local variable for email
     const [password, setPassword] = useState(''); //local variable for password
-    const [errorMessage, setErrorMessage] = useState('');
+    const [, setErrorMessage] = useState('');
     const [showCreatePopup, setShowCreatePopup] = useState(false);
     const [newName, setNewName] = useState("");
-    const [accountId, setAccountId] = useState<number | null>(null);
+    const [, setAccountId] = useState<number | null>(null);
     const history = useHistory(); //access the browser history to navigate through pages
     const [showAlert, setShowAlert] = useState(false);
     const token = localStorage.getItem("token");
@@ -66,7 +66,7 @@ const Login: React.FC = () => {
                 }
             }, 100);
         } catch (error) {
-            const err = error as any;
+            const err = error as Error;
             console.error("Login failed", error);
             setErrorMessage(err.message || "Unknown error during login");
             setShowAlert(true);
@@ -119,7 +119,7 @@ const Login: React.FC = () => {
                 setShowCreatePopup(true);
             }
         } catch (error) {
-            const err = error as any;
+            const err = error as Error;
             setErrorMessage(err.message || "Unknown error during Google login");
             setShowAlert(true);
         }

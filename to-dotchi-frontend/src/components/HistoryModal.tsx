@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {IonModal, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel, IonButton, IonText} from '@ionic/react';
+import {IonModal, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonButton, IonText} from '@ionic/react';
 import { DoneTodo } from '../models/types';
 
 interface HistoryModalProps {
@@ -9,7 +9,7 @@ interface HistoryModalProps {
 
 const HistoryModal: React.FC<HistoryModalProps> = ({ isOpen, onClose }) => {
     const [doneTodos, setDoneTodos] = useState<DoneTodo[]>([]);
-    const [loading, setLoading] = useState(false);
+    const [, setLoading] = useState(false);
     const token = localStorage.getItem("token");
 
     useEffect(() => {

@@ -16,7 +16,7 @@ COPY --from=frontend-builder /app/dist/ ./to-dotchi-backend/src/main/resources/s
 RUN mvn -f to-dotchi-backend/pom.xml clean package -DskipTests
 
 # === Final runtime image ===
-FROM openjdk:17-jdk-slim
+FROM eclipse-temurin:17-jre
 WORKDIR /app
 COPY --from=jar-builder /build/to-dotchi-backend/target/*.jar app.jar
 

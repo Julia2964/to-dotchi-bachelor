@@ -1,6 +1,6 @@
-describe('My First Test', () => {
-  it('Visits the app root url', () => {
-    cy.visit('/')
-    cy.contains('#container', 'Ready to create an app?')
+describe('Smoke test', () => {
+  it('show the login page', () => {
+    cy.visit('/login')
+    cy.contains('Welcome to To-Dotchi')
   })
 })

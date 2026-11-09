@@ -1,7 +1,6 @@
 import React from 'react';
-import {IonButton, IonCheckbox, IonFab, IonFabButton, IonIcon, IonItem, IonList} from '@ionic/react';
+import {IonCheckbox, IonItem, IonList} from '@ionic/react';
 import { Todo } from '../models/types';
-import { add } from 'ionicons/icons';
 
 interface TodoListProps {
     todos: Todo[];

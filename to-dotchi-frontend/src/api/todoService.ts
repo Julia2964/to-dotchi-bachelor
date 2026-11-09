@@ -3,8 +3,6 @@ import { fetchToDotchiFromAPI } from "../api/toDotchiService";
 import { ToDotchi } from "../models/types";
 import { env } from '../env';
 
-
-const token = localStorage.getItem("token");
 /**
  * Fetches to-do items from the server asynchronously and updates the application state.
  *
