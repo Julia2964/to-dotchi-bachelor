@@ -27,7 +27,7 @@ const Register: React.FC = () => {
             history.push('/login');
         } catch (error) {
             console.error("Error during registration:", error);
-            setErrorMessage(error.message);
+            setErrorMessage((error as Error).message);
             setShowAlert(true);
         }
     };
