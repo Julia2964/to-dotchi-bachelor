@@ -20,4 +20,14 @@ public class ShopService {
     public List<Shop> findAll() {
         return repo.findAll();
     }
+
+    /**
+     * Retrieves all shop items of the given category from the repository.
+     *
+     * @param category the category to filter by
+     * @return a list of shop items of the given category
+     */
+    public List<Shop> findByCategory(Shop.Category category) {
+        return repo.findByCategory(category);
+    }
 }
