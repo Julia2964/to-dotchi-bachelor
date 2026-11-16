@@ -10,4 +10,6 @@ import java.util.List;
  */
 public interface ShopRepository extends JpaRepository<Shop, Integer> {
     List<Shop> findAll();
+
+    List<Shop> findByCategory(Shop.Category category);
 }
