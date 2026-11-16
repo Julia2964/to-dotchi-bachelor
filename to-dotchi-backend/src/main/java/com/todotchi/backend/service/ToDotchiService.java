@@ -345,5 +345,27 @@ public class ToDotchiService {
 
         return toDotchiRepository.save(todotchi);
     }
+
+    /**
+     * Updates the name of a ToDotchi
+     * @param todotchiId ID of the ToDotchi
+     * @param name new name (will be trimmed)
+     * @return updated ToDotchi
+     * @throws IllegalArgumentException if name is empty or longer than 20 characters
+     */
+    public ToDotchi updateName(int todotchiId, String name, String mail) {
+        ToDotchi todotchi = getById(todotchiId, mail);
+        
+        String trimmedName = name.trim();
+        if (trimmedName.isEmpty()) {
+            throw new IllegalArgumentException("Name cannot be empty");
+        }
+        if (trimmedName.length() > 20) {
+            throw new IllegalArgumentException("Name cannot be longer than 20 characters");
+        }
+        
+        todotchi.setName(trimmedName);
+        return toDotchiRepository.save(todotchi);
+    }
 }
 

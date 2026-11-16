@@ -248,4 +248,19 @@ public class ToDotchiController {
         ToDotchiDto dto = service.toDto(updated);
         return ResponseEntity.ok(dto);
     }
+
+    @PutMapping("/{id}/name")
+    public ResponseEntity<ToDotchiDto> updateName(
+            @PathVariable int id,
+            @RequestBody NameUpdateDto nameDto
+    ) {
+        String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+        try {
+            ToDotchi updated = service.updateName(id, nameDto.getName(), mail);
+            ToDotchiDto dto = service.toDto(updated);
+            return ResponseEntity.ok(dto);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(null);
+        }
+    }
 }

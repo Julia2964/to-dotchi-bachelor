@@ -55,6 +55,9 @@ export interface ToDotchi {
     smartness: number;
     sport: number;
     coins: number;
+    hatId?: number;
+    shirtId?: number;
+    trousersId?: number;
 }
 
 export interface WornItems {
