@@ -345,5 +345,24 @@ public class ToDotchiService {
 
         return toDotchiRepository.save(todotchi);
     }
+
+    /**
+     * Renames the given ToDotchi.
+     * The name is trimmed before saving.
+     * Throws IllegalArgumentException if the trimmed name is empty or longer than 20 characters.
+     *
+     * @param toDotchi ToDotchi to rename
+     * @param name new name for the ToDotchi
+     * @return the saved ToDotchi with the new name
+     */
+    public ToDotchi renameToDotchi(ToDotchi toDotchi, String name) {
+        String trimmedName = name == null ? "" : name.trim();
+        if (trimmedName.isEmpty() || trimmedName.length() > 20) {
+            throw new IllegalArgumentException("Name must be between 1 and 20 characters long.");
+        }
+        logger.info("Renaming ToDotchi " + toDotchi.getId() + " to: " + trimmedName);
+        toDotchi.setName(trimmedName);
+        return toDotchiRepository.save(toDotchi);
+    }
 }
 

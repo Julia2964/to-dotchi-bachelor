@@ -13,6 +13,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import com.todotchi.backend.service.AccountService;
 import java.time.LocalDateTime;
+import java.util.Map;
 import java.util.logging.Logger;
 
 /**
@@ -247,5 +248,33 @@ public class ToDotchiController {
         ToDotchi updated = service.updateOutfit(id, outfitDto.getHatId(), outfitDto.getShirtId(), outfitDto.getTrousersId(), mail);
         ToDotchiDto dto = service.toDto(updated);
         return ResponseEntity.ok(dto);
+    }
+
+    /**
+     * Renames the ToDotchi belonging to the given Account ID.
+     * Expects a JSON body with the new name. The name is trimmed before saving.
+     * Returns 400 with a JSON error response if the name is empty or longer
+     * than 20 characters.
+     *
+     * @param id the ID of the Account whose ToDotchi is renamed
+     * @param body JSON body containing the new name
+     * @return the updated ToDotchiDto, or 400 with a JSON error response
+     */
+    @PutMapping("/{id}/name")
+    public ResponseEntity<?> renameToDotchi(@PathVariable int id, @RequestBody Map<String, String> body) {
+        logger.info("Received rename request for account ID: " + id);
+        try {
+            Account account = accountService.getById(id);
+            if (account == null) {
+                throw new IllegalArgumentException("Account not found");
+            }
+            ToDotchi toDotchi = toDotchiRepository.findByOwner(account)
+                    .orElseThrow(() -> new IllegalArgumentException("ToDotchi not found for account"));
+
+            ToDotchi updated = service.renameToDotchi(toDotchi, body.get("name"));
+            return ResponseEntity.ok(service.toDto(updated));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body("{\"error\":\"" + e.getMessage() + "\"}");
+        }
     }
 }

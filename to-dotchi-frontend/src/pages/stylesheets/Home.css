@@ -105,6 +105,57 @@ html, body {
     margin-left: 15px;
 }
 
+/* Rename */
+.rename-button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0 4px;
+    font-size: 1.2rem;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.rename-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.rename-input {
+    font-family: 'Silkscreen', sans-serif;
+    font-size: 1rem;
+    color: var(--pink-main);
+    padding: 4px 8px;
+    border: 2px solid var(--pink-border);
+    border-radius: 8px;
+    outline: none;
+    width: 180px;
+}
+
+.rename-save-button {
+    background-color: var(--pink-light);
+    color: var(--pink-main);
+    border: 2px solid var(--pink-border);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-family: 'Silkscreen', sans-serif;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.rename-error {
+    margin-top: 4px;
+    font-size: 0.9rem;
+    color: #d6336c;
+    background: #fff0f5;
+    border: 1px solid var(--pink-border);
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
 /* TO-DOTCHI FRAME */
 .image-side {
     flex: 1;
