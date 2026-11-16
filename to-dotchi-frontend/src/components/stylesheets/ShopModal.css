@@ -210,3 +210,9 @@
 }
 
 /* SHOP END */
+
+/* Unaffordable items */
+.shop-item.unaffordable {
+    opacity: 0.5;
+    filter: grayscale(0.8);
+}
