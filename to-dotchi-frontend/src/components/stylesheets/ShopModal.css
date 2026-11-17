@@ -165,6 +165,19 @@
     transform: scale(1.05);
     --color: var(--pink-main);
 }
+
+.unaffordable {
+    opacity: 0.6;
+}
+
+.unaffordable .buy-button {
+    --background: #ccc;
+    --color: #666;
+}
+
+.unaffordable:hover {
+    transform: none;
+}
 /* MEDIA FORMAT */
 @media (max-width: 600px), (orientation: portrait) {
 
