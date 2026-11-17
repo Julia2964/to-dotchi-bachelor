@@ -202,9 +202,16 @@ const ShopModal: React.FC<ShopModalProps> = ({
                                 localClosetItems.some(
                                     (closetItem) => closetItem.item.id === item.id
                                 );
+                            const isAffordable = item.price <= toDotchiCoins;
+                            const isDisabled = alreadyOwned || !isAffordable;
+                            const buttonLabel = alreadyOwned
+                                ? "Already bought"
+                                : isAffordable
+                                    ? "Buy"
+                                    : "Not enough coins";
 
                             return (
-                                <div key={item.id} className="shop-item">
+                                <div key={item.id} className={`shop-item${!isAffordable ? ' unaffordable' : ''}`}>
                                     <img src={item.image} className="shop-item-image" />
                                     <div className="shop-item-info">
                                         <h3>{item.description}</h3>
@@ -212,10 +219,10 @@ const ShopModal: React.FC<ShopModalProps> = ({
                                         <IonButton
                                             size="small"
                                             className="buy-button"
-                                            disabled={alreadyOwned}
+                                            disabled={isDisabled}
                                             onClick={() => handleBuyItem(item)}
                                         >
-                                            {alreadyOwned ? "Already bought" : "Buy"}
+                                            {buttonLabel}
                                         </IonButton>
                                     </div>
                                 </div>
