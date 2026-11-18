@@ -89,6 +89,11 @@
     transform: scale(1.05);
 }
 
+.shop-item.unaffordable {
+    opacity: 0.5;
+    filter: grayscale(100%);
+}
+
 .shop-item-image {
     width: 90px;
     height: 90px;
