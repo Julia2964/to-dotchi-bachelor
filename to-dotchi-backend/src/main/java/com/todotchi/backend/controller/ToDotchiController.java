@@ -1,5 +1,6 @@
 package com.todotchi.backend.controller;
 
+import com.todotchi.backend.dto.NameDto;
 import com.todotchi.backend.dto.OutfitDto;
 import com.todotchi.backend.dto.ToDotchiDto;
 import com.todotchi.backend.entity.Account;
@@ -85,6 +86,35 @@ public class ToDotchiController {
         }
 
         return dto;
+    }
+
+    /**
+     * Renames the ToDotchi belonging to the given Account ID.
+     * Expects a JSON body with the new name. The name is trimmed before saving.
+     * Returns 400 with a JSON error response if the name is empty or longer than 20 characters.
+     *
+     * @param id the ID of the Account whose ToDotchi is renamed
+     * @param dto data containing the new name
+     * @return the updated ToDotchi as ToDotchiDto, 400 for an invalid name, 404 if not found
+     */
+    @PutMapping("/{id}/name")
+    public ResponseEntity<?> updateName(@PathVariable int id, @RequestBody NameDto dto) {
+        Account account = accountService.getById(id);
+        if (account == null) {
+            return ResponseEntity.status(404).body("{\"error\":\"Account not found\"}");
+        }
+
+        ToDotchi toDotchi = toDotchiRepository.findByOwner(account).orElse(null);
+        if (toDotchi == null) {
+            return ResponseEntity.status(404).body("{\"error\":\"ToDotchi not found for account\"}");
+        }
+
+        try {
+            ToDotchi updated = service.rename(toDotchi, dto.getName());
+            return ResponseEntity.ok(service.toDto(updated));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body("{\"error\":\"" + e.getMessage() + "\"}");
+        }
     }
 
 

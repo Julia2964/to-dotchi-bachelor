@@ -1,6 +1,6 @@
 import {IonContent, IonHeader, IonPage, IonToolbar, IonButton} from '@ionic/react';
 import React, {useEffect, useState} from 'react';
-import {fetchToDotchiFromAPI } from '../api/toDotchiService';
+import {fetchToDotchiFromAPI, renameToDotchiInAPI} from '../api/toDotchiService';
 import {handleBuyClothes, handleBuyUtilities} from '../api/shopService';
 import {fetchClosetItems, toggleWearItem} from '../api/closetService';
 import { updateOutfitInBackend } from '../api/closetService';
@@ -39,6 +39,9 @@ const Home: React.FC = () => {
     const [toDotchi, setToDotchi] = useState<ToDotchi>();
     const [wornItems, setWornItems] = useState<WornItems>({});
     const [closetItems, setClosetItems] = useState<ClosetItem[]>([]);
+    const [renameOpen, setRenameOpen] = useState(false);
+    const [nameInput, setNameInput] = useState('');
+    const [nameError, setNameError] = useState<string | null>(null);
     const history = useHistory();
 
 
@@ -201,6 +204,33 @@ const Home: React.FC = () => {
 
 
     /**
+     * Opens the rename input pre-filled with the current ToDotchi name.
+     */
+    const openRename = () => {
+        setNameInput(toDotchi?.name ?? '');
+        setNameError(null);
+        setRenameOpen(true);
+    };
+
+    /**
+     * Saves the new ToDotchi name via the backend.
+     * On success the ToDotchi state is updated with the returned data,
+     * so the new name is visible immediately without reloading the page.
+     * If the backend rejects the name, an error message is shown and the old name stays visible.
+     */
+    const handleRenameSave = async () => {
+        const result = await renameToDotchiInAPI(nameInput);
+        if (result.success && result.toDotchi) {
+            setToDotchi(result.toDotchi);
+            setRenameOpen(false);
+            setNameError(null);
+        } else {
+            setNameError(result.message ?? 'Renaming failed.');
+        }
+    };
+
+
+    /**
      * Returns Ionic UI for Home
      */
     return (
@@ -226,7 +256,33 @@ const Home: React.FC = () => {
                 <div className="fixed-background"></div>
                 <div className="container">
                     <div className="todotchi-name">
-                        {toDotchi?.name ?? 'test'}
+                        <span>{toDotchi?.name ?? 'test'}</span>
+                        <button
+                            className="rename-button"
+                            aria-label="Rename ToDotchi"
+                            onClick={openRename}
+                        >
+                            ✏️
+                        </button>
+                        {renameOpen && (
+                            <div className="rename-form">
+                                <input
+                                    className="rename-input"
+                                    type="text"
+                                    value={nameInput}
+                                    aria-label="New ToDotchi name"
+                                    onChange={(e) => setNameInput(e.target.value)}
+                                />
+                                <button
+                                    className="rename-save-button"
+                                    aria-label="Save name"
+                                    onClick={handleRenameSave}
+                                >
+                                    Save
+                                </button>
+                            </div>
+                        )}
+                        {nameError && <div className="rename-error">{nameError}</div>}
                     </div>
                         <ToDotchiAnimation>
                             {(faceState, triggerHappyFace, triggerEatFace, triggerDrinkFace) => (
