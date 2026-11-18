@@ -345,5 +345,18 @@ public class ToDotchiService {
 
         return toDotchiRepository.save(todotchi);
     }
+
+    public ToDotchi rename(int id, String newName, String mail) {
+        ToDotchi toDotchi = getById(id, mail);
+        if (newName == null) {
+            throw new IllegalArgumentException("Name cannot be null");
+        }
+        String trimmed = newName.trim();
+        if (trimmed.isEmpty() || trimmed.length() > 20) {
+            throw new IllegalArgumentException("Name must be between 1 and 20 characters");
+        }
+        toDotchi.setName(trimmed);
+        return toDotchiRepository.save(toDotchi);
+    }
 }
 

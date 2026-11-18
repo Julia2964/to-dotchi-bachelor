@@ -13,6 +13,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import com.todotchi.backend.service.AccountService;
 import java.time.LocalDateTime;
+import java.util.Map;
 import java.util.logging.Logger;
 
 /**
@@ -247,5 +248,18 @@ public class ToDotchiController {
         ToDotchi updated = service.updateOutfit(id, outfitDto.getHatId(), outfitDto.getShirtId(), outfitDto.getTrousersId(), mail);
         ToDotchiDto dto = service.toDto(updated);
         return ResponseEntity.ok(dto);
+    }
+
+    @PutMapping("/{id}/name")
+    public ResponseEntity<?> renameToDotchi(@PathVariable int id, @RequestBody Map<String, String> body) {
+        String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+        String newName = body.get("name");
+        try {
+            ToDotchi updated = service.rename(id, newName, mail);
+            ToDotchiDto dto = service.toDto(updated);
+            return ResponseEntity.ok(dto);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 }
