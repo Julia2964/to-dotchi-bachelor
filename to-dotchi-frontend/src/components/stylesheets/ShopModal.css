@@ -150,6 +150,11 @@
     font-size: 1rem;
 }
 
+.shop-item.unaffordable {
+    opacity: 0.6;
+    filter: grayscale(0.5);
+}
+
 .buy-button {
     --background: var(--blue-dark);
     --color: var(--yellow);
@@ -164,6 +169,12 @@
 .buy-button:hover {
     transform: scale(1.05);
     --color: var(--pink-main);
+}
+
+.buy-button:disabled {
+    --background: #ccc;
+    --color: #666;
+    cursor: not-allowed;
 }
 /* MEDIA FORMAT */
 @media (max-width: 600px), (orientation: portrait) {
