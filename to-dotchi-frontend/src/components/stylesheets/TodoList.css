@@ -94,7 +94,7 @@ ion-checkbox.checkbox-checked {
 /* TO-DO LIST END*/
 
 /* Overdue to-dos */
-.todo-list ion-ittem.overdue {
+.todo-list ion-item.overdue {
     border-color: #d32f2f;
     background-color: #ffe5e5;
 }
