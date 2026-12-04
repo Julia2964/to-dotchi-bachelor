@@ -12,6 +12,7 @@ import {fetchItemsFromAPI} from "../api/shopService";
 import AddTodoModal from '../components/AddTodoModal';
 import TodoList from '../components/TodoList';
 import HistoryModal from '../components/HistoryModal';
+import StatisticsModal from '../components/StatisticsModal';
 import ClosetModal from "../components/ClosetModal";
 import { useHistory } from 'react-router-dom';
 import { signOut } from 'firebase/auth';
@@ -25,6 +26,7 @@ import '../components/stylesheets/TodoList.css'
 import '../components/stylesheets/AddTodoModal.css'
 import '../components/stylesheets/ClosetModal.css'
 import '../components/stylesheets/ToDotchiStatus.css'
+import '../components/stylesheets/StatisticsModal.css'
 
 
 const Home: React.FC = () => {
@@ -32,6 +34,7 @@ const Home: React.FC = () => {
     const [showShopModal, setShowShopModal] = useState(false);
     const [showHistoryModal, setShowHistoryModal] = useState(false);
     const [showClosetModal, setShowClosetModal] = useState(false);
+    const [showStatisticsModal, setShowStatisticsModal] = useState(false);
     const [selectedCategory, setSelectedCategory] = useState<Category>('food');
     const [currentCategory, setCurrentCategory] = useState<ClosetCategory>('hat');
     const [todos, setTodos] = useState<Todo[]>([]);
@@ -251,6 +254,11 @@ const Home: React.FC = () => {
                                                            onClick={() => setShowHistoryModal(true)}>
                                                     History
                                                 </IonButton>
+                                                <IonButton className="achieved-button" fill="clear"
+                                                           aria-label="Open statistics"
+                                                           onClick={() => setShowStatisticsModal(true)}>
+                                                    Statistics
+                                                </IonButton>
                                             </div>
                                             <div className="reset-part">
                                                 <IonButton className="reset-button" fill="clear" onClick={handleResetClick}>
@@ -289,6 +297,11 @@ const Home: React.FC = () => {
                                     <HistoryModal
                                         isOpen={showHistoryModal}
                                         onClose={() => setShowHistoryModal(false)}
+                                    />
+
+                                    <StatisticsModal
+                                        isOpen={showStatisticsModal}
+                                        onClose={() => setShowStatisticsModal(false)}
                                     />
                                 </>
                             )}

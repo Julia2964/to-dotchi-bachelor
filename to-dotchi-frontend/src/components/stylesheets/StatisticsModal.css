@@ -1,0 +1,98 @@
+.statistics-modal {
+    --width: 100%;
+    --height: 100%;
+    --border-radius: 0;
+}
+
+@media (min-width: 768px) {
+    .statistics-modal {
+        --width: 640px;
+        --height: 80%;
+        --border-radius: 16px;
+    }
+}
+
+.statistics-container {
+    padding: 16px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.statistics-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.statistics-card {
+    flex: 1 1 140px;
+    min-width: 0;
+    background: var(--ion-card-background, #f7f7f7);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+}
+
+.statistics-value {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.statistics-label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--ion-color-medium, #666);
+}
+
+.statistics-section h2 {
+    font-size: 1.1rem;
+    margin: 0 0 12px 0;
+}
+
+.bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.bar-label {
+    flex: 0 0 110px;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.bar-track {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 20px;
+    background: var(--ion-color-light, #f2f2f2);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: var(--ion-color-primary, #3880ff);
+    border-radius: 6px;
+}
+
+.bar-count {
+    flex: 0 0 32px;
+    text-align: right;
+    font-size: 0.9rem;
+}
+
+.statistics-empty {
+    color: var(--ion-color-medium, #666);
+    font-size: 0.9rem;
+}
