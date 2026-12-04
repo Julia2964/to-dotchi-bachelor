@@ -9,7 +9,33 @@ interface TodoListProps {
 }
 
 
+const isOverdue = (todo: Todo): boolean => {
+    if (!todo.dueDate) {
+        return false;
+    }
+    const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(todo.dueDate);
+    const due = match
+        ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+        : new Date(todo.dueDate);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return due.getTime() < today.getTime();
+};
+
 const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) => {
+    const sortedTodos = [...todos].sort((a, b) => {
+        if (!a.dueDate && !b.dueDate) {
+            return 0;
+        }
+        if (!a.dueDate) {
+            return 1;
+        }
+        if (!b.dueDate) {
+            return -1;
+        }
+        return new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime();
+    });
+
     return (
         <div className="todo-side">
             <div className="todo-header">
@@ -20,8 +46,8 @@ const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) => 
                     >New To-Do</button>
             </div>
             <IonList className="todo-list">
-            {todos.map((todo) => (
-                <IonItem key={todo.id}>
+            {sortedTodos.map((todo) => (
+                <IonItem key={todo.id} className={isOverdue(todo) ? 'overdue' : ''}>
                     <IonCheckbox
                         justify="space-between"
                         checked={todo.isDone}
@@ -33,6 +59,9 @@ const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) => 
                                 <small>
                                     Due: {new Date(todo.dueDate).toLocaleDateString()}
                                 </small>
+                            )}
+                            {isOverdue(todo) && (
+                                <small className="overdue-label">Overdue</small>
                             )}<br/>
                             <small>Category: {todo.category}  </small>
                             <span className="coin-display" style={{verticalAlign: 'middle'}}>
