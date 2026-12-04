@@ -10,6 +10,30 @@ interface TodoListProps {
 
 
 const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) => {
+    /**
+     * Checks if a to-do is overdue.
+     * A to-do is overdue if its due date is before today (to-dos due today are not overdue).
+     */
+    const isOverdue = (todo: Todo): boolean => {
+        if (!todo.dueDate) {
+            return false;
+        }
+        const today = new Date();
+        const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        return new Date(todo.dueDate) < startOfToday;
+    };
+
+    /**
+     * Sorts to-dos by due date in ascending order (earliest first).
+     * To-dos without a due date are placed at the end.
+     */
+    const sortedTodos = [...todos].sort((a, b) => {
+        if (!a.dueDate && !b.dueDate) return 0;
+        if (!a.dueDate) return 1;
+        if (!b.dueDate) return -1;
+        return new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime();
+    });
+
     return (
         <div className="todo-side">
             <div className="todo-header">
@@ -20,8 +44,8 @@ const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) => 
                     >New To-Do</button>
             </div>
             <IonList className="todo-list">
-            {todos.map((todo) => (
-                <IonItem key={todo.id}>
+            {sortedTodos.map((todo) => (
+                <IonItem key={todo.id} className={isOverdue(todo) ? 'overdue' : ''}>
                     <IonCheckbox
                         justify="space-between"
                         checked={todo.isDone}
@@ -32,6 +56,7 @@ const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) => 
                             {todo.dueDate && (
                                 <small>
                                     Due: {new Date(todo.dueDate).toLocaleDateString()}
+                                    {isOverdue(todo) && <span className="overdue-label"> – Overdue</span>}
                                 </small>
                             )}<br/>
                             <small>Category: {todo.category}  </small>
