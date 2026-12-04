@@ -41,6 +41,40 @@ export const fetchTodosFromAPI = async () => {
 
 
 /**
+ * Fetches completed to-do items from the server asynchronously.
+ *
+ * Sends a `GET` request to the done endpoint to retrieve the list of completed
+ * to-do items. Returns the parsed data on success, otherwise null.
+ */
+export const fetchDoneTodosFromAPI = async () => {
+    try {
+        const token = localStorage.getItem("token");
+        if (!token) {
+            console.error("no token in localStorage");
+            return null;
+        }
+        const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos/done`, {
+            method: "GET",
+            headers: {
+                'Content-Type': 'application/json',
+                "Authorization": `Bearer ${token}`
+            },
+        });
+        if (response.ok) {
+            const data = await response.json();
+            return data;
+        } else {
+            console.error('Error loading done todos:', response.status);
+            return null;
+        }
+    } catch (error) {
+        console.error('Error fetching done todos:', error);
+        return null;
+    }
+};
+
+
+/**
  * Adds a new to-do item to the list by sending a POST request to the given API endpoint.
  * The to-do item contains a title and a completed status. If the title is empty or consists
  * only of whitespace, the function will not proceed. On successful creation of the to-do,
