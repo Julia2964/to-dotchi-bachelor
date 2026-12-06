@@ -1,6 +1,6 @@
 import { Todo } from '../models/types';
 import { fetchToDotchiFromAPI } from "../api/toDotchiService";
-import { ToDotchi } from "../models/types";
+import { ToDotchi, DoneTodo } from "../models/types";
 import { env } from '../env';
 
 /**
@@ -133,5 +133,40 @@ export const handleDone = async (
         }
     } catch (error) {
         console.error("Error updating todos:", error);
+    }
+};
+
+
+/**
+ * Fetches all completed to-do items from the server asynchronously.
+ *
+ * Sends a `GET` request to the done endpoint to retrieve a list of completed
+ * to-do items. If the request is successful, the response data is parsed
+ * as JSON and returned. In case of an error or unsuccessful response,
+ * appropriate error messages are logged to the console and null is returned.
+ */
+export const fetchDoneTodosFromAPI = async (): Promise<DoneTodo[] | null> => {
+    try {
+        const token = localStorage.getItem("token");
+        if (!token) {
+            console.error("no token in localStorage");
+            return null;
+        }
+        const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos/done`, {
+            method: "GET",
+            headers: {
+                'Content-Type': 'application/json',
+                "Authorization": `Bearer ${token}`
+            },
+        });
+        if (response.ok) {
+            return await response.json();
+        } else {
+            console.error('Error loading done todos:', response.status);
+            return null;
+        }
+    } catch (error) {
+        console.error('Error fetching done todos:', error);
+        return null;
     }
 };

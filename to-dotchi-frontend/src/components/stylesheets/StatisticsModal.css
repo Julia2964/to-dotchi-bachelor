@@ -1,0 +1,74 @@
+/* STATISTICS */
+.stats-modal {
+    --width: 90%;
+    --max-width: 500px;
+    --height: auto;
+    --max-height: 85%;
+    --border-radius: 16px;
+    --background: white;
+    --box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.stats-section {
+    margin-bottom: 1.5rem;
+}
+
+.stats-heading {
+    font-family: 'Silkscreen', sans-serif;
+    font-size: 1.1rem;
+    color: var(--pink-main);
+    margin: 0 0 0.75rem 0;
+}
+
+.stats-text {
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* Bar chart (pure CSS, no chart library) */
+.stats-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.stats-chart-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+.stats-chart-label {
+    flex: 0 0 35%;
+    font-size: 0.9rem;
+    color: var(--pink-main);
+    overflow-wrap: anywhere;
+}
+
+.stats-chart-track {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 18px;
+    background-color: var(--pink-bg);
+    border: 2px solid var(--pink-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.stats-chart-bar {
+    height: 100%;
+    background-color: var(--pink-main);
+    min-width: 4px;
+}
+
+.stats-chart-value {
+    flex: 0 0 auto;
+    min-width: 1.5rem;
+    text-align: right;
+    font-weight: bold;
+    color: var(--pink-main);
+}
+/* STATISTICS END */
