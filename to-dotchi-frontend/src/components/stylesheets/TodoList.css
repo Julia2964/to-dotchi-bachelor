@@ -91,4 +91,15 @@ ion-checkbox.checkbox-checked {
     width: 100%;
     position: relative;
 }
+
+/* Overdue To-Dos */
+.todo-list ion-item.overdue {
+    border-color: #e74c3c;
+    background-color: #ffe3e3;
+}
+
+.todo-list .overdue-label {
+    color: #e74c3c;
+    font-weight: bold;
+}
 /* TO-DO LIST END*/
