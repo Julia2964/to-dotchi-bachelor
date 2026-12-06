@@ -1,0 +1,70 @@
+.statistics-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.statistics-section {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    padding: 12px 16px;
+}
+
+.statistics-section h2 {
+    margin: 0 0 8px 0;
+    font-size: 1rem;
+}
+
+.statistics-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.statistics-chart-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.statistics-chart-label {
+    flex: 0 0 88px;
+    overflow-wrap: anywhere;
+}
+
+.statistics-chart-bar-track {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 16px;
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.statistics-chart-bar {
+    height: 100%;
+    background: #4caf50;
+    border-radius: 8px;
+}
+
+.statistics-chart-value {
+    flex: 0 0 auto;
+    min-width: 24px;
+    text-align: right;
+}
+
+.statistics-value {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.statistics-empty {
+    margin: 0;
+}
