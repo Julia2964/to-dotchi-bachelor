@@ -9,7 +9,36 @@ interface TodoListProps {
 }
 
 
+// Parses 'YYYY-MM-DD' strings as local dates to avoid timezone shifts
+// (new Date('YYYY-MM-DD') would be parsed as UTC midnight).
+const parseDueDate = (dateString: string): Date => {
+    const match = dateString.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (match) {
+        return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+    }
+    return new Date(dateString);
+};
+
+const isOverdue = (todo: Todo): boolean => {
+    if (!todo.dueDate) {
+        return false;
+    }
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return parseDueDate(todo.dueDate).getTime() < today.getTime();
+};
+
 const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) => {
+    const sortedTodos = [...todos].sort((a, b) => {
+        if (!a.dueDate) {
+            return 1;
+        }
+        if (!b.dueDate) {
+            return -1;
+        }
+        return parseDueDate(a.dueDate).getTime() - parseDueDate(b.dueDate).getTime();
+    });
+
     return (
         <div className="todo-side">
             <div className="todo-header">
@@ -20,8 +49,8 @@ const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) => 
                     >New To-Do</button>
             </div>
             <IonList className="todo-list">
-            {todos.map((todo) => (
-                <IonItem key={todo.id}>
+            {sortedTodos.map((todo) => (
+                <IonItem key={todo.id} className={isOverdue(todo) ? 'overdue' : undefined}>
                     <IonCheckbox
                         justify="space-between"
                         checked={todo.isDone}
@@ -31,7 +60,8 @@ const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) => 
                             <strong>{todo.title}</strong><br/>
                             {todo.dueDate && (
                                 <small>
-                                    Due: {new Date(todo.dueDate).toLocaleDateString()}
+                                    {isOverdue(todo) ? 'Overdue: ' : 'Due: '}
+                                    {parseDueDate(todo.dueDate).toLocaleDateString()}
                                 </small>
                             )}<br/>
                             <small>Category: {todo.category}  </small>
