@@ -10,6 +10,21 @@ interface TodoListProps {
 
 
 const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) => {
+    const sortedTodos = [...todos].sort((a, b) => {
+        if (!a.dueDate) return 1;
+        if (!b.dueDate) return -1;
+        return new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime();
+    });
+
+    const isOverdue = (todo: Todo): boolean => {
+        if (!todo.dueDate) return false;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const dueDate = new Date(todo.dueDate);
+        dueDate.setHours(0, 0, 0, 0);
+        return dueDate.getTime() < today.getTime();
+    };
+
     return (
         <div className="todo-side">
             <div className="todo-header">
@@ -20,8 +35,8 @@ const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) => 
                     >New To-Do</button>
             </div>
             <IonList className="todo-list">
-            {todos.map((todo) => (
-                <IonItem key={todo.id}>
+            {sortedTodos.map((todo) => (
+                <IonItem key={todo.id} className={isOverdue(todo) ? 'overdue' : undefined}>
                     <IonCheckbox
                         justify="space-between"
                         checked={todo.isDone}
@@ -32,6 +47,7 @@ const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) => 
                             {todo.dueDate && (
                                 <small>
                                     Due: {new Date(todo.dueDate).toLocaleDateString()}
+                                    {isOverdue(todo) && <span className="overdue-label">Overdue</span>}
                                 </small>
                             )}<br/>
                             <small>Category: {todo.category}  </small>

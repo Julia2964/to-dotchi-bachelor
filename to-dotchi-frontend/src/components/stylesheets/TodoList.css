@@ -71,6 +71,23 @@ ion-checkbox.checkbox-checked {
     --checkmark-color: var(--pink-main);
 }
 
+/*Overdue To-Dos*/
+.todo-list ion-item.overdue {
+    --background: #ffe3e3;
+    border: 2px solid #d8000c;
+    background-color: #ffe3e3;
+}
+
+.todo-list ion-item.overdue strong,
+.todo-list ion-item.overdue small {
+    color: #d8000c;
+}
+
+.overdue-label {
+    font-weight: bold;
+    margin-left: 6px;
+}
+
 /*Coin Display ToDos*/
 .coin-icon-todo {
     width: 18px;
