@@ -5,11 +5,16 @@ import com.todotchi.backend.entity.Todo;
 import com.todotchi.backend.service.TodoService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 
 @RestController
@@ -31,7 +36,7 @@ public class TodoController {
      * @return a ResponseEntity containing the newly created To-do object
      */
     @PostMapping("/todos")
-    public ResponseEntity<Todo> addTodo(@RequestBody ToDoDto body) {
+    public ResponseEntity<Todo> addTodo(@Valid @RequestBody ToDoDto body) {
         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
         LocalDateTime dueDate = body.getDueDate();
         Todo.Category category = body.getCategory();
@@ -81,6 +86,22 @@ public class TodoController {
     @GetMapping("/todos/done")
     public List<Todo> getDoneTodos() {
         return service.findByIsDoneTrueOrderByDueDateDesc();
+    }
+
+    /**
+     * Handles validation errors for invalid request bodies and returns a JSON
+     * response that names the invalid fields.
+     *
+     * @param ex the exception thrown when the request body fails validation
+     * @return a ResponseEntity with HTTP 400 and a map of field names to error messages
+     */
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, String>> handleValidationException(MethodArgumentNotValidException ex) {
+        Map<String, String> errors = new HashMap<>();
+        for (FieldError fieldError : ex.getBindingResult().getFieldErrors()) {
+            errors.put(fieldError.getField(), fieldError.getDefaultMessage());
+        }
+        return ResponseEntity.badRequest().body(errors);
     }
 }
 
