@@ -5,6 +5,8 @@ import com.todotchi.backend.dto.ToDotchiDto;
 import com.todotchi.backend.entity.Account;
 import com.todotchi.backend.entity.Shop;
 import com.todotchi.backend.entity.ToDotchi;
+import com.todotchi.backend.exception.ForbiddenException;
+import com.todotchi.backend.exception.NotFoundException;
 import com.todotchi.backend.initializer.DataInitializer;
 import com.todotchi.backend.repository.ToDotchiRepository;
 import com.todotchi.backend.service.ToDotchiService;
@@ -40,22 +42,34 @@ public class ToDotchiController {
 
     /**
      * Retrieves the ToDotchi belonging to the given Account ID.
+     * Only the logged-in user may retrieve their own ToDotchi.
      *
      * @param accountId the ID of the Account whose ToDotchi is requested
      * @return a ToDotchiDto containing the ToDotchi's data
-     * @throws RuntimeException if the Account or ToDotchi is not found
+     * @throws NotFoundException if the Account or ToDotchi is not found
+     * @throws ForbiddenException if the ToDotchi belongs to another user
      */
     @GetMapping("/{accountId}")
     public ToDotchiDto getToDotchiByAccountId(@PathVariable int accountId) {
         logger.info("Received Account ID: " + accountId);
 
+        String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+        Account loggedInAccount = accountService.findByMail(mail);
+        if (loggedInAccount == null) {
+            throw new NotFoundException("Account not found");
+        }
+
         Account account = accountService.getById(accountId);
         if (account == null) {
-            throw new RuntimeException("Account not found");
+            throw new NotFoundException("Account not found");
+        }
+
+        if (account.getId() != loggedInAccount.getId()) {
+            throw new ForbiddenException("Access to another user's ToDotchi is not allowed");
         }
 
         ToDotchi toDotchi = toDotchiRepository.findByOwner(account)
-                .orElseThrow(() -> new RuntimeException("ToDotchi not found for account"));
+                .orElseThrow(() -> new NotFoundException("ToDotchi not found for account"));
 
         int hunger = service.getCurrentHunger(toDotchi);
         int thirst = service.getCurrentThirst(toDotchi);
@@ -99,12 +113,8 @@ public class ToDotchiController {
         logger.info("received Item: " + item);
         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
         ToDotchi toDotchi = service.getById(id, mail);
-        try {
-            service.feed(item, toDotchi);
-            return ResponseEntity.ok("{\"message\":\"Feeding successful\"}");
-        }catch (IllegalArgumentException e){
-                return ResponseEntity.badRequest().body(e.getMessage());
-            }
+        service.feed(item, toDotchi);
+        return ResponseEntity.ok("{\"message\":\"Feeding successful\"}");
     }
 
     /**
@@ -117,12 +127,8 @@ public class ToDotchiController {
         logger.info("received Item: " + item);
         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
         ToDotchi toDotchi = service.getById(id, mail);
-        try {
-            service.drink(item, toDotchi);
-            return ResponseEntity.ok("{\"message\":\"Drinking successful\"}");
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+        service.drink(item, toDotchi);
+        return ResponseEntity.ok("{\"message\":\"Drinking successful\"}");
     }
 
 
@@ -136,12 +142,8 @@ public class ToDotchiController {
         logger.info("received Item: " + item);
         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
         ToDotchi toDotchi = service.getById(id, mail);
-        try {
-            service.fun(item, toDotchi);
-            return ResponseEntity.ok("{\"message\":\"Fun successful\"}");
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+        service.fun(item, toDotchi);
+        return ResponseEntity.ok("{\"message\":\"Fun successful\"}");
     }
 
 
@@ -155,12 +157,8 @@ public class ToDotchiController {
         logger.info("received Item: " + item);
         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
         ToDotchi toDotchi = service.getById(id, mail);
-        try {
-            service.learn(item, toDotchi);
-            return ResponseEntity.ok("{\"message\":\"Learning successful\"}");
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+        service.learn(item, toDotchi);
+        return ResponseEntity.ok("{\"message\":\"Learning successful\"}");
     }
 
 
@@ -174,12 +172,8 @@ public class ToDotchiController {
         logger.info("received Item: " + item);
         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
         ToDotchi toDotchi = service.getById(id, mail);
-        try {
-            service.sport(item, toDotchi);
-            return ResponseEntity.ok("{\"message\":\"Sport successful\"}");
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+        service.sport(item, toDotchi);
+        return ResponseEntity.ok("{\"message\":\"Sport successful\"}");
     }
 
 
@@ -230,12 +224,8 @@ public class ToDotchiController {
     public ResponseEntity<Void> deleteToDotchi(@PathVariable int id) {
         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
         ToDotchi toDotchi = service.getById(id, mail);
-        if (toDotchi != null) {
-            service.delete(toDotchi);
-            return ResponseEntity.ok().build();
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+        service.delete(toDotchi);
+        return ResponseEntity.ok().build();
     }
 
     @PutMapping("/{id}/outfit")
