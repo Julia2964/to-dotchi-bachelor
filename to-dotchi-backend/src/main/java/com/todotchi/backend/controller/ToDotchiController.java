@@ -5,6 +5,8 @@ import com.todotchi.backend.dto.ToDotchiDto;
 import com.todotchi.backend.entity.Account;
 import com.todotchi.backend.entity.Shop;
 import com.todotchi.backend.entity.ToDotchi;
+import com.todotchi.backend.exception.ForbiddenException;
+import com.todotchi.backend.exception.ResourceNotFoundException;
 import com.todotchi.backend.initializer.DataInitializer;
 import com.todotchi.backend.repository.ToDotchiRepository;
 import com.todotchi.backend.service.ToDotchiService;
@@ -43,19 +45,24 @@ public class ToDotchiController {
      *
      * @param accountId the ID of the Account whose ToDotchi is requested
      * @return a ToDotchiDto containing the ToDotchi's data
-     * @throws RuntimeException if the Account or ToDotchi is not found
+     * @throws ResourceNotFoundException if the Account or ToDotchi is not found
+     * @throws ForbiddenException if the Account is not the logged-in user
      */
     @GetMapping("/{accountId}")
     public ToDotchiDto getToDotchiByAccountId(@PathVariable int accountId) {
         logger.info("Received Account ID: " + accountId);
+        String mail = SecurityContextHolder.getContext().getAuthentication().getName();
 
         Account account = accountService.getById(accountId);
         if (account == null) {
-            throw new RuntimeException("Account not found");
+            throw new ResourceNotFoundException("Account not found");
+        }
+        if (!account.getMail().equals(mail)) {
+            throw new ForbiddenException("Access to this ToDotchi is not allowed");
         }
 
         ToDotchi toDotchi = toDotchiRepository.findByOwner(account)
-                .orElseThrow(() -> new RuntimeException("ToDotchi not found for account"));
+                .orElseThrow(() -> new ResourceNotFoundException("ToDotchi not found for account"));
 
         int hunger = service.getCurrentHunger(toDotchi);
         int thirst = service.getCurrentThirst(toDotchi);
@@ -103,8 +110,8 @@ public class ToDotchiController {
             service.feed(item, toDotchi);
             return ResponseEntity.ok("{\"message\":\"Feeding successful\"}");
         }catch (IllegalArgumentException e){
-                return ResponseEntity.badRequest().body(e.getMessage());
-            }
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 
     /**
