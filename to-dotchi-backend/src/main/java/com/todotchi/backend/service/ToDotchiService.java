@@ -4,6 +4,8 @@ import com.todotchi.backend.dto.ToDotchiDto;
 import com.todotchi.backend.entity.Closet;
 import com.todotchi.backend.entity.Shop;
 import com.todotchi.backend.entity.ToDotchi;
+import com.todotchi.backend.exception.ForbiddenException;
+import com.todotchi.backend.exception.NotFoundException;
 import com.todotchi.backend.initializer.DataInitializer;
 import com.todotchi.backend.repository.ClosetRepository;
 import com.todotchi.backend.repository.ToDotchiRepository;
@@ -37,14 +39,21 @@ public class ToDotchiService {
     }
 
     /**
-     * Retrieve a ToDotchi by its ID
+     * Retrieve a ToDotchi by its ID and verify that it belongs to the logged-in user.
      *
      * @param id ID of TODotchi
+     * @param mail mail of the logged-in user
      * @return found ToDotchi
-     * @throws RuntimeException if no ToDotchi with the given ID is found
+     * @throws NotFoundException if no ToDotchi with the given ID is found
+     * @throws ForbiddenException if the ToDotchi does not belong to the logged-in user
      */
     public ToDotchi getById(int id, String mail){
-        return toDotchiRepository.findById(id).orElseThrow(() -> new RuntimeException("ToDotchi not found"));
+        ToDotchi toDotchi = toDotchiRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("ToDotchi not found"));
+        if (!toDotchi.getOwner().getMail().equals(mail)) {
+            throw new ForbiddenException("ToDotchi does not belong to the logged-in user");
+        }
+        return toDotchi;
     }
 
 
