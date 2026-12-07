@@ -5,11 +5,15 @@ import com.todotchi.backend.entity.Todo;
 import com.todotchi.backend.service.TodoService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import javax.validation.Valid;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 
 @RestController
@@ -31,7 +35,7 @@ public class TodoController {
      * @return a ResponseEntity containing the newly created To-do object
      */
     @PostMapping("/todos")
-    public ResponseEntity<Todo> addTodo(@RequestBody ToDoDto body) {
+    public ResponseEntity<Todo> addTodo(@Valid @RequestBody ToDoDto body) {
         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
         LocalDateTime dueDate = body.getDueDate();
         Todo.Category category = body.getCategory();
@@ -81,6 +85,26 @@ public class TodoController {
     @GetMapping("/todos/done")
     public List<Todo> getDoneTodos() {
         return service.findByIsDoneTrueOrderByDueDateDesc();
+    }
+
+    /**
+     * Returns HTTP 400 with a JSON body that names the invalid fields,
+     * if the request body of a to-do fails validation.
+     *
+     * @param ex the validation exception thrown for a request body annotated with @Valid
+     * @return a ResponseEntity with status 400 and the invalid fields with their error messages
+     */
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, Object>> handleValidationErrors(MethodArgumentNotValidException ex) {
+        Map<String, String> fields = new LinkedHashMap<>();
+        ex.getBindingResult().getFieldErrors()
+                .forEach(error -> fields.putIfAbsent(error.getField(), error.getDefaultMessage()));
+
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("status", 400);
+        body.put("error", "Bad Request");
+        body.put("fields", fields);
+        return ResponseEntity.badRequest().body(body);
     }
 }
 
