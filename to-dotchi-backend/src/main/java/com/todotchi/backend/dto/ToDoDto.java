@@ -2,14 +2,30 @@ package com.todotchi.backend.dto;
 
 import com.todotchi.backend.entity.Todo;
 
+import javax.validation.constraints.Max;
+import javax.validation.constraints.Min;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
 import java.time.LocalDateTime;
 
 public class ToDoDto {
+    @NotBlank(message = "title is required and must not be empty")
+    @Size(max = 250, message = "title must not exceed 250 characters")
     private String title;
+
+    @NotNull(message = "dueDate is required")
     private LocalDateTime dueDate;
+
+    @NotNull(message = "category is required")
     private Todo.Category category;
+
     private String description;
+
+    @Min(value = 1, message = "workload must be between 1 and 3")
+    @Max(value = 3, message = "workload must be between 1 and 3")
     private int workload;
+
     private boolean isDone;
     private int rewardCoins;
     private int toDotchiId;
