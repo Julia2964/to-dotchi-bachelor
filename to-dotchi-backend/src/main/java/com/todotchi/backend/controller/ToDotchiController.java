@@ -5,6 +5,8 @@ import com.todotchi.backend.dto.ToDotchiDto;
 import com.todotchi.backend.entity.Account;
 import com.todotchi.backend.entity.Shop;
 import com.todotchi.backend.entity.ToDotchi;
+import com.todotchi.backend.exception.ToDotchiAccessDeniedException;
+import com.todotchi.backend.exception.ToDotchiNotFoundException;
 import com.todotchi.backend.initializer.DataInitializer;
 import com.todotchi.backend.repository.ToDotchiRepository;
 import com.todotchi.backend.service.ToDotchiService;
@@ -40,22 +42,30 @@ public class ToDotchiController {
 
     /**
      * Retrieves the ToDotchi belonging to the given Account ID.
+     * Only the owner of the ToDotchi is allowed to retrieve it.
      *
      * @param accountId the ID of the Account whose ToDotchi is requested
      * @return a ToDotchiDto containing the ToDotchi's data
-     * @throws RuntimeException if the Account or ToDotchi is not found
+     * @throws ToDotchiNotFoundException if the Account or ToDotchi is not found
+     * @throws ToDotchiAccessDeniedException if the ToDotchi belongs to another user
      */
     @GetMapping("/{accountId}")
     public ToDotchiDto getToDotchiByAccountId(@PathVariable int accountId) {
         logger.info("Received Account ID: " + accountId);
 
+        String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+
         Account account = accountService.getById(accountId);
         if (account == null) {
-            throw new RuntimeException("Account not found");
+            throw new ToDotchiNotFoundException("Account not found");
+        }
+
+        if (!account.getMail().equals(mail)) {
+            throw new ToDotchiAccessDeniedException("ToDotchi does not belong to the logged-in user");
         }
 
         ToDotchi toDotchi = toDotchiRepository.findByOwner(account)
-                .orElseThrow(() -> new RuntimeException("ToDotchi not found for account"));
+                .orElseThrow(() -> new ToDotchiNotFoundException("ToDotchi not found for account"));
 
         int hunger = service.getCurrentHunger(toDotchi);
         int thirst = service.getCurrentThirst(toDotchi);
@@ -99,12 +109,8 @@ public class ToDotchiController {
         logger.info("received Item: " + item);
         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
         ToDotchi toDotchi = service.getById(id, mail);
-        try {
-            service.feed(item, toDotchi);
-            return ResponseEntity.ok("{\"message\":\"Feeding successful\"}");
-        }catch (IllegalArgumentException e){
-                return ResponseEntity.badRequest().body(e.getMessage());
-            }
+        service.feed(item, toDotchi);
+        return ResponseEntity.ok("{\"message\":\"Feeding successful\"}");
     }
 
     /**
@@ -117,12 +123,8 @@ public class ToDotchiController {
         logger.info("received Item: " + item);
         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
         ToDotchi toDotchi = service.getById(id, mail);
-        try {
-            service.drink(item, toDotchi);
-            return ResponseEntity.ok("{\"message\":\"Drinking successful\"}");
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+        service.drink(item, toDotchi);
+        return ResponseEntity.ok("{\"message\":\"Drinking successful\"}");
     }
 
 
@@ -136,12 +138,8 @@ public class ToDotchiController {
         logger.info("received Item: " + item);
         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
         ToDotchi toDotchi = service.getById(id, mail);
-        try {
-            service.fun(item, toDotchi);
-            return ResponseEntity.ok("{\"message\":\"Fun successful\"}");
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+        service.fun(item, toDotchi);
+        return ResponseEntity.ok("{\"message\":\"Fun successful\"}");
     }
 
 
@@ -155,12 +153,8 @@ public class ToDotchiController {
         logger.info("received Item: " + item);
         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
         ToDotchi toDotchi = service.getById(id, mail);
-        try {
-            service.learn(item, toDotchi);
-            return ResponseEntity.ok("{\"message\":\"Learning successful\"}");
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+        service.learn(item, toDotchi);
+        return ResponseEntity.ok("{\"message\":\"Learning successful\"}");
     }
 
 
@@ -174,12 +168,8 @@ public class ToDotchiController {
         logger.info("received Item: " + item);
         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
         ToDotchi toDotchi = service.getById(id, mail);
-        try {
-            service.sport(item, toDotchi);
-            return ResponseEntity.ok("{\"message\":\"Sport successful\"}");
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+        service.sport(item, toDotchi);
+        return ResponseEntity.ok("{\"message\":\"Sport successful\"}");
     }
 
 
@@ -220,22 +210,20 @@ public class ToDotchiController {
     }
 
     /**
-     * Looks up ToDotchi with given ID. If it exists, it will be deleted.
-     * Otherwise, returns a 404 Not Found response.
+     * Looks up the ToDotchi with the given ID (only if it belongs to the logged-in
+     * user) and deletes it.
      *
      * @param id ID of the ToDotchi to delete
-     * @return 200 OK if deleted,404 Not Found if no such ToDotchi exists
+     * @return 200 OK if deleted
+     * @throws ToDotchiNotFoundException if no such ToDotchi exists
+     * @throws ToDotchiAccessDeniedException if the ToDotchi belongs to another user
      */
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteToDotchi(@PathVariable int id) {
         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
         ToDotchi toDotchi = service.getById(id, mail);
-        if (toDotchi != null) {
-            service.delete(toDotchi);
-            return ResponseEntity.ok().build();
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+        service.delete(toDotchi);
+        return ResponseEntity.ok().build();
     }
 
     @PutMapping("/{id}/outfit")
