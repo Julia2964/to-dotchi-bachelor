@@ -38,7 +38,9 @@ public class TodoService {
      * @return the saved To-do object
      */
     public Todo addTodo(String title, LocalDateTime dueDate, Todo.Category category, Integer workload, boolean isDone, String mail) {
-        return repo.save(new Todo(title, dueDate, category, workload, isDone, mail));
+        Account account = accountRepository.findByMail(mail)
+                .orElseThrow(() -> new RuntimeException("Account not found"));
+        return repo.save(new Todo(title, dueDate, category, workload, isDone, account));
     }
 
     /**
@@ -47,9 +49,10 @@ public class TodoService {
      * @return a list of all To-do objects
      */
     public List<Todo> findByIsDoneFalse(String mail) {
-        return repo.findByIsDoneFalseAndMail(mail);
+        Account account = accountRepository.findByMail(mail)
+                .orElseThrow(() -> new RuntimeException("Account not found"));
+        return repo.findByIsDoneFalseAndAccount(account);
     }
-
     /**
      * Marks a To-do item as done based on its ID.
      *
@@ -58,7 +61,7 @@ public class TodoService {
      */
     public Todo markAsDone(int id, String mail) {
         Todo todo = repo.findById(id)
-                .filter(t -> t.getMail().equals(mail))
+                .filter(t -> t.getAccount().getMail().equals(mail))
                 .orElseThrow(() -> new RuntimeException("Todo not found"));
 
         if (!todo.isDone()) {
