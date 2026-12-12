@@ -5,11 +5,15 @@ import com.todotchi.backend.entity.Todo;
 import com.todotchi.backend.service.TodoService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 
 @RestController
@@ -31,7 +35,7 @@ public class TodoController {
      * @return a ResponseEntity containing the newly created To-do object
      */
     @PostMapping("/todos")
-    public ResponseEntity<Todo> addTodo(@RequestBody ToDoDto body) {
+    public ResponseEntity<Todo> addTodo(@Valid @RequestBody ToDoDto body) {
         String mail = SecurityContextHolder.getContext().getAuthentication().getName();
         LocalDateTime dueDate = body.getDueDate();
         Todo.Category category = body.getCategory();
@@ -81,6 +85,20 @@ public class TodoController {
     @GetMapping("/todos/done")
     public List<Todo> getDoneTodos() {
         return service.findByIsDoneTrueOrderByDueDateDesc();
+    }
+
+    /**
+     * Handles validation errors for to-do requests with an invalid request body.
+     *
+     * @param ex the exception thrown when the {@code @Valid} checks on the request body fail
+     * @return HTTP 400 with a JSON body mapping each invalid field name to its error message
+     */
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, String>> handleValidationException(MethodArgumentNotValidException ex) {
+        Map<String, String> errors = new HashMap<>();
+        ex.getBindingResult().getFieldErrors()
+                .forEach(error -> errors.put(error.getField(), error.getDefaultMessage()));
+        return ResponseEntity.badRequest().body(errors);
     }
 }
 
