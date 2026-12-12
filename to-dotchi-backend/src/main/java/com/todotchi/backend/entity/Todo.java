@@ -30,6 +30,9 @@ public class Todo {
     @Column(nullable = false)
     public boolean isDone = false;
 
+    @Column(name = "completed_at")
+    public LocalDateTime completedAt;
+
     public enum Category {
         studying, sport, household, other_stuff
     }
@@ -85,6 +88,10 @@ public class Todo {
     public void setToDotchi(ToDotchi toDotchi) {
         this.toDotchi = toDotchi;
     }
+
+    public LocalDateTime getCompletedAt() {return completedAt;}
+
+    public void setCompletedAt(LocalDateTime completedAt) {this.completedAt = completedAt;}
 
     @Override
     public String toString() {
