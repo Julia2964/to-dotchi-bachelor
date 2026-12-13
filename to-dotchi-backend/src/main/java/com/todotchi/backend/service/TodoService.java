@@ -7,7 +7,9 @@ import com.todotchi.backend.repository.AccountRepository;
 import com.todotchi.backend.repository.ToDotchiRepository;
 import com.todotchi.backend.repository.TodoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -79,6 +81,52 @@ public class TodoService {
         }
 
         return repo.save(todo);
+    }
+
+    /**
+     * Updates an existing To-do item with the given values.
+     *
+     * @param id       the unique identifier of the To-do item to update
+     * @param mail     the mail of the current user
+     * @param title    the new title of the to-do item
+     * @param dueDate  the new due date of the to-do item
+     * @param category the new category of the to-do item
+     * @param workload the new workload of the to-do item
+     * @return the updated To-do object
+     * @throws ResponseStatusException 404 if the to-do does not exist, 403 if it belongs to another user
+     */
+    public Todo updateTodo(int id, String mail, String title, LocalDateTime dueDate, Todo.Category category, Integer workload) {
+        Todo todo = repo.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Todo not found"));
+
+        if (!todo.getMail().equals(mail)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Todo belongs to another user");
+        }
+
+        todo.setTitle(title);
+        todo.setDueDateTime(dueDate);
+        todo.setCategory(category);
+        todo.setWorkload(workload);
+
+        return repo.save(todo);
+    }
+
+    /**
+     * Deletes a To-do item based on its ID.
+     *
+     * @param id   the unique identifier of the To-do item to delete
+     * @param mail the mail of the current user
+     * @throws ResponseStatusException 404 if the to-do does not exist, 403 if it belongs to another user
+     */
+    public void deleteTodo(int id, String mail) {
+        Todo todo = repo.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Todo not found"));
+
+        if (!todo.getMail().equals(mail)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Todo belongs to another user");
+        }
+
+        repo.delete(todo);
     }
 
     /**

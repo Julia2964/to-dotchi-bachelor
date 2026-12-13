@@ -74,6 +74,40 @@ public class TodoController {
     }
 
     /**
+     * Updates an existing To-do item with the provided values.
+     *
+     * @param id   the unique identifier of the To-do item to update
+     * @param body the updated to-do details (title, dueDate, category, workload)
+     * @return a ResponseEntity containing the updated To-do object
+     */
+    @PutMapping("/todos/{id}")
+    public ResponseEntity<Todo> updateTodo(@PathVariable int id, @RequestBody ToDoDto body) {
+        String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+        Todo todo = service.updateTodo(
+                id,
+                mail,
+                body.getTitle(),
+                body.getDueDate(),
+                body.getCategory(),
+                body.getWorkload()
+        );
+        return ResponseEntity.ok(todo);
+    }
+
+    /**
+     * Deletes a To-do item based on its ID.
+     *
+     * @param id the unique identifier of the To-do item to delete
+     * @return a ResponseEntity with HTTP 204 No Content
+     */
+    @DeleteMapping("/todos/{id}")
+    public ResponseEntity<Void> deleteTodo(@PathVariable int id) {
+        String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+        service.deleteTodo(id, mail);
+        return ResponseEntity.noContent().build();
+    }
+
+    /**
      * Retrieves a list of all completed To-do items (isDone = true).
      *
      * @return a ResponseEntity containing a list of completed To-do objects

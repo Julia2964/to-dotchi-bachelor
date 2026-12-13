@@ -86,6 +86,81 @@ export const addTodo = async (todo: {
 };
 
 
+/**
+ * Updates an existing to-do item by sending a PUT request to the API.
+ *
+ * @param id - The unique identifier of the to-do item to update.
+ * @param todo - The updated to-do values (title, dueDate, category, workload).
+ * @returns the updated to-do item, or null if the request failed.
+ */
+export const updateTodo = async (id: number, todo: {
+    title: string;
+    dueDate: string | null;
+    category: string;
+    workload: number;
+    }) => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        console.error("no token in localStorage");
+        return null;
+    }
+
+    try {
+        const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify(todo),
+        });
+
+        if (response.ok) {
+            return await response.json();
+        }
+        console.error('Error updating To-Do:', response.status);
+        return null;
+    } catch (error) {
+        console.error(error, "Oops, something went wrong.");
+        return null;
+    }
+};
+
+
+/**
+ * Deletes a to-do item by sending a DELETE request to the API.
+ *
+ * @param id - The unique identifier of the to-do item to delete.
+ * @returns true if the to-do was deleted successfully, otherwise false.
+ */
+export const deleteTodo = async (id: number) => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        console.error("no token in localStorage");
+        return false;
+    }
+
+    try {
+        const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos/${id}`, {
+            method: 'DELETE',
+            headers: {
+                "Authorization": `Bearer ${token}`
+            },
+        });
+
+        if (!response.ok) {
+            console.error('Error deleting To-Do:', response.status);
+        }
+        return response.ok;
+    } catch (error) {
+        console.error(error, "Oops, something went wrong.");
+        return false;
+    }
+};
+
+
 
 
 
