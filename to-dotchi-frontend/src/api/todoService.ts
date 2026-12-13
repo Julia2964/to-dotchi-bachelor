@@ -86,6 +86,80 @@ export const addTodo = async (todo: {
 };
 
 
+/**
+ * Updates an existing to-do item by sending a PUT request to the API.
+ *
+ * @param id the unique identifier of the to-do item to be updated
+ * @param todo the updated values of the to-do item (title, dueDate, category, workload)
+ * @returns the updated to-do item
+ * @throws Will throw an error if the API request fails.
+ */
+export const updateTodo = async (id: number, todo: {
+    title: string;
+    dueDate: string | null;
+    category: string;
+    workload: number;
+    }) => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        console.error("no token in localStorage");
+        throw new Error("no token in localStorage");
+    }
+
+    const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos/${id}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+            "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify(todo),
+    });
+
+    if (!response.ok) {
+        console.error('Error updating To-Do:', response.status);
+        throw new Error('Error updating To-Do');
+    }
+
+    console.log('To-Do updated successfully!');
+    return await response.json();
+};
+
+
+/**
+ * Deletes a to-do item by sending a DELETE request to the API.
+ *
+ * @param id the unique identifier of the to-do item to be deleted
+ * @returns true if the to-do was deleted successfully, otherwise false
+ */
+export const deleteTodo = async (id: number) => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        console.error("no token in localStorage");
+        return false;
+    }
+
+    try {
+        const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos/${id}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+                "Authorization": `Bearer ${token}`
+            },
+        });
+
+        if (!response.ok) {
+            console.error('Error deleting To-Do:', response.status);
+        }
+        return response.ok;
+    } catch (error) {
+        console.error(error, "Oops, something went wrong.");
+        return false;
+    }
+};
+
+
 
 
 

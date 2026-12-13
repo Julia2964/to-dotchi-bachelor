@@ -7,7 +7,9 @@ import com.todotchi.backend.repository.AccountRepository;
 import com.todotchi.backend.repository.ToDotchiRepository;
 import com.todotchi.backend.repository.TodoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -79,6 +81,53 @@ public class TodoService {
         }
 
         return repo.save(todo);
+    }
+
+    /**
+     * Updates an existing To-do item with the provided values.
+     *
+     * @param id       the unique identifier of the To-do item to be updated
+     * @param title    the new title of the to-do item
+     * @param dueDate  the new due date of the to-do item
+     * @param category the new category of the to-do item
+     * @param workload the new workload of the to-do item
+     * @param mail     the mail of the requesting user
+     * @return the updated To-do object
+     */
+    public Todo updateTodo(int id, String title, LocalDateTime dueDate, Todo.Category category, Integer workload, String mail) {
+        Todo todo = getOwnedTodo(id, mail);
+        todo.setTitle(title);
+        todo.setDueDateTime(dueDate);
+        todo.setCategory(category);
+        todo.setWorkload(workload);
+        return repo.save(todo);
+    }
+
+    /**
+     * Deletes a To-do item based on its ID.
+     *
+     * @param id   the unique identifier of the To-do item to be deleted
+     * @param mail the mail of the requesting user
+     */
+    public void deleteTodo(int id, String mail) {
+        Todo todo = getOwnedTodo(id, mail);
+        repo.delete(todo);
+    }
+
+    /**
+     * Retrieves a To-do item by its ID and ensures that it belongs to the given user.
+     *
+     * @param id   the unique identifier of the To-do item
+     * @param mail the mail of the requesting user
+     * @return the To-do object owned by the user
+     */
+    private Todo getOwnedTodo(int id, String mail) {
+        Todo todo = repo.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Todo not found"));
+        if (!todo.getMail().equals(mail)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Todo belongs to another user");
+        }
+        return todo;
     }
 
     /**
