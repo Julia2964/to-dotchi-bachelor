@@ -86,8 +86,7 @@ public class TodoService {
      *
      * @return a list of {@link Todo} objects that are completed
      */
-    public List<Todo> findByIsDoneTrueOrderByDueDateDesc() {
-        return repo.findByIsDoneTrueOrderByDueDateDesc();
+    public List<Todo> findByIsDoneTrueOrderByDueDateDesc(String mail) {
+        return repo.findByIsDoneTrueAndMailOrderByDueDateDesc(mail);
     }
-
 }
