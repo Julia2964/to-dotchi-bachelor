@@ -85,6 +85,84 @@ export const addTodo = async (todo: {
         }
 };
 
+/**
+ * Updates an existing to-do item by sending a PUT request to the given API endpoint.
+ * The request body contains the same fields as when creating a to-do.
+ *
+ * @param id - The unique identifier of the to-do item to be updated.
+ * @param todo - The updated to-do fields (title, dueDate, category, workload).
+ * @returns The updated to-do object, or null if the request failed.
+ */
+export const updateTodo = async (id: number, todo: {
+    title: string;
+    dueDate: string | null;
+    category: string;
+    workload: number;
+    }) => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        console.error("no token in localStorage");
+        return null;
+    }
+
+    try {
+        const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify(todo),
+        });
+
+        if (response.ok) {
+            console.log('To-Do updated successfully!');
+            return await response.json();
+        }
+        console.error('Error updating To-Do:', response.status);
+        return null;
+    } catch (error) {
+        console.error(error, "Oops, something went wrong.");
+        return null;
+    }
+};
+
+/**
+ * Deletes a to-do item by sending a DELETE request to the given API endpoint.
+ *
+ * @param id - The unique identifier of the to-do item to be deleted.
+ * @returns True if the to-do was deleted, false otherwise.
+ */
+export const deleteTodo = async (id: number) => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        console.error("no token in localStorage");
+        return false;
+    }
+
+    try {
+        const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos/${id}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+                "Authorization": `Bearer ${token}`
+            },
+        });
+
+        if (response.ok) {
+            console.log('To-Do deleted successfully!');
+            return true;
+        }
+        console.error('Error deleting To-Do:', response.status);
+        return false;
+    } catch (error) {
+        console.error(error, "Oops, something went wrong.");
+        return false;
+    }
+};
+
 
 
 
