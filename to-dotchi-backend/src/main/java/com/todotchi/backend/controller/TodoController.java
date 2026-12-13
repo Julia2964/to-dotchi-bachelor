@@ -80,7 +80,8 @@ public class TodoController {
      */
     @GetMapping("/todos/done")
     public List<Todo> getDoneTodos() {
-        return service.findByIsDoneTrueOrderByDueDateDesc();
+        String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+        return service.findByIsDoneTrueOrderByDueDateDesc(mail);
     }
 }
 
