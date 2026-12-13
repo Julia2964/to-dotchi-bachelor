@@ -82,6 +82,54 @@ public class TodoService {
     }
 
     /**
+     * Updates an existing To-do item with the provided values.
+     *
+     * @param id       the unique identifier of the To-do item to update
+     * @param mail     the mail of the requesting user
+     * @param title    the new title of the to-do item
+     * @param dueDate  the new due date of the to-do item
+     * @param category the new category of the to-do item
+     * @param workload the new workload of the to-do item
+     * @return the updated To-do object
+     * @throws NoSuchElementException if the to-do does not exist
+     * @throws SecurityException      if the to-do belongs to another user
+     */
+    public Todo updateTodo(int id, String mail, String title, LocalDateTime dueDate, Todo.Category category, Integer workload) {
+        Todo todo = repo.findById(id)
+                .orElseThrow(() -> new NoSuchElementException("Todo not found"));
+
+        if (!todo.getMail().equals(mail)) {
+            throw new SecurityException("Todo belongs to another user");
+        }
+
+        todo.setTitle(title);
+        todo.setDueDate(dueDate);
+        todo.setCategory(category);
+        todo.setWorkload(workload);
+
+        return repo.save(todo);
+    }
+
+    /**
+     * Deletes a To-do item based on its ID.
+     *
+     * @param id   the unique identifier of the To-do item to delete
+     * @param mail the mail of the requesting user
+     * @throws NoSuchElementException if the to-do does not exist
+     * @throws SecurityException      if the to-do belongs to another user
+     */
+    public void deleteTodo(int id, String mail) {
+        Todo todo = repo.findById(id)
+                .orElseThrow(() -> new NoSuchElementException("Todo not found"));
+
+        if (!todo.getMail().equals(mail)) {
+            throw new SecurityException("Todo belongs to another user");
+        }
+
+        repo.delete(todo);
+    }
+
+    /**
      * Retrieves all to-do items that have been marked as completed (isDone = true).
      *
      * @return a list of {@link Todo} objects that are completed
