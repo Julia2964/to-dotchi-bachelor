@@ -74,13 +74,14 @@ public class TodoController {
     }
 
     /**
-     * Retrieves a list of all completed To-do items (isDone = true).
+     * Retrieves a list of the logged-in user's completed To-do items (isDone = true).
      *
-     * @return a ResponseEntity containing a list of completed To-do objects
+     * @return a ResponseEntity containing a list of the user's completed To-do objects
      */
     @GetMapping("/todos/done")
     public List<Todo> getDoneTodos() {
-        return service.findByIsDoneTrueOrderByDueDateDesc();
+        String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+        return service.findByIsDoneTrueAndMailOrderByDueDateDesc(mail);
     }
 }
 
