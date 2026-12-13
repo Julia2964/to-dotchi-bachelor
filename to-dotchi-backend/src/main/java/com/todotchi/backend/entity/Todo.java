@@ -1,4 +1,5 @@
 package com.todotchi.backend.entity;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import javax.persistence.*;
 import java.time.LocalDateTime;
 
@@ -34,19 +35,22 @@ public class Todo {
         studying, sport, household, other_stuff
     }
 
-    private String mail;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "account_id", nullable = false)
+    @JsonIgnore
+    public Account account;
 
     // JPA needs empty constructor
     public Todo() {}
 
-    public Todo(String title, LocalDateTime dueDate, Category category, Integer workload, boolean isDone, String mail) {
+    public Todo(String title, LocalDateTime dueDate, Category category, Integer workload, boolean isDone, Account account) {
         this.title = title;
         this.dueDate = dueDate;
         this.category = category;
         this.toDotchi = toDotchi;
         this.workload = workload;
         this.isDone = isDone;
-        this.mail = mail;
+        this.account = account;
     }
 
     // Getter and Setter
@@ -74,9 +78,9 @@ public class Todo {
 
     public void setWorkload(int workload) {this.workload = workload;}
 
-    public String getMail() {return mail;}
+    public Account getAccount() {return account;}
 
-    public void setMail(String mail) {this.mail = mail;}
+    public void setAccount(Account account) {this.account = account;}
 
     public ToDotchi getToDotchi() {
         return toDotchi;
