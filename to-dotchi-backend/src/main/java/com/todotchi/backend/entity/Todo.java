@@ -30,6 +30,10 @@ public class Todo {
     @Column(nullable = false)
     public boolean isDone = false;
 
+    // time when the to-do was marked as done, null for open to-dos
+    @Column
+    public LocalDateTime completedAt;
+
     public enum Category {
         studying, sport, household, other_stuff
     }
@@ -61,6 +65,10 @@ public class Todo {
     public boolean isDone() {return isDone;}
 
     public void setDone(boolean done) {isDone = done;}
+
+    public LocalDateTime getCompletedAt() {return completedAt;}
+
+    public void setCompletedAt(LocalDateTime completedAt) {this.completedAt = completedAt;}
 
     public LocalDateTime getDueDate() {return dueDate;}
 
