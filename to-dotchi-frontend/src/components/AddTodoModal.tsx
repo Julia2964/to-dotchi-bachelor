@@ -15,17 +15,19 @@ import {
     IonSelectOption
 } from '@ionic/react';
 import {useState} from "react";
-import {addTodo} from "../api/todoService";
+import {addTodo, updateTodo} from "../api/todoService";
+import { Todo } from '../models/types';
 
 
 interface AddTodoModalProps {
     isOpen: boolean;
     onClose: () => void;
     onAdd:() => void;
+    todo?: Todo;   // set = edit mode: the form is pre-filled with this to-do
 }
 
 
-const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd}) => {
+const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd, todo}) => {
     const [title, setTitle] = useState('');
     const [dueDate, setDueDate] = useState<string | null>(null);
     const [category, setCategory] = useState('');
@@ -34,13 +36,19 @@ const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd}) =>
     const [alertMessage, setAlertMessage] = useState('');
 
     useEffect(() => {
-        if (isOpen) {
+        if (isOpen && todo) {
+            // edit mode: current values of the to-do
+            setTitle(todo.title);
+            setDueDate(todo.dueDate ?? null);
+            setCategory(todo.category ?? '');
+            setWorkload(todo.workload ?? 1);
+        } else if (isOpen) {
             setTitle('');
             setDueDate(null);
             setCategory('');
             setWorkload(1); // ← automatisch auf "Low"
         }
-    }, [isOpen]);
+    }, [isOpen, todo]);
 
     const handleSave = async () => {
         if (!title.trim()) {
@@ -62,7 +70,16 @@ const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd}) =>
         }
 
         try {
-            await addTodo({ title, dueDate, category, workload });
+            if (todo) {
+                const updated = await updateTodo(todo.id, { title, dueDate, category, workload });
+                if (!updated) {
+                    setAlertMessage("Fehler beim Speichern des To-Dos.");
+                    setShowAlert(true);
+                    return;
+                }
+            } else {
+                await addTodo({ title, dueDate, category, workload });
+            }
             await onAdd();
             onClose();
         } catch {
@@ -75,7 +92,7 @@ const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd}) =>
         <IonModal isOpen={isOpen} onDidDismiss={onClose} className="compact-modal">
             <IonHeader>
                 <IonToolbar className="modal-toolbar">
-                    <IonTitle className="modal-title">Add Task</IonTitle>
+                    <IonTitle className="modal-title">{todo ? 'Edit Task' : 'Add Task'}</IonTitle>
                     <IonButton slot="end" fill="clear" onClick={onClose}>
                         ❌
                     </IonButton>
@@ -86,6 +103,7 @@ const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd}) =>
                 <IonItem className="compact-item ion-margin-bottom">
                     <IonInput className="custom-select"
                               placeholder="Enter your task..."
+                              value={title}
                               onIonChange={(e) => setTitle(e.detail.value!)} />
                 </IonItem>
 
@@ -96,6 +114,7 @@ const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd}) =>
                     snaps
                     min={1}
                     max={3}
+                    value={workload}
                     className="ion-margin-bottom"
                     onIonChange={(e) => setWorkload(e.detail.value as number)}
                 ></IonRange>
@@ -121,6 +140,7 @@ const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd}) =>
                     <h6 className="ion-margin-bottom">Due to Date:</h6>
                     <IonDatetime
                         presentation="date"
+                        value={dueDate ? dueDate.slice(0, 19) : undefined}
                         onIonChange={(e) => {
                             const value = e.detail.value;
                             if (Array.isArray(value) && value.length > 0) {
@@ -134,7 +154,7 @@ const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd}) =>
 
                 <div className="compact-add">
                     <IonButton size="small" onClick={handleSave}>
-                        Add
+                        {todo ? 'Save' : 'Add'}
                     </IonButton>
                 </div>
                 <IonAlert

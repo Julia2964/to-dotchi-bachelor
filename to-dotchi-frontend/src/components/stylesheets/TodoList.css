@@ -92,3 +92,18 @@ ion-checkbox.checkbox-checked {
     position: relative;
 }
 /* TO-DO LIST END*/
+
+/* Edit / delete buttons of a to-do */
+.todo-actions {
+    display: flex;
+    gap: 4px;
+    margin-left: 8px;
+}
+
+.todo-action-button {
+    background: none;
+    border: none;
+    padding: 4px;
+    font-size: 1.2rem;
+    cursor: pointer;
+}

@@ -3,6 +3,7 @@ package com.todotchi.backend.controller;
 import com.todotchi.backend.dto.ToDoDto;
 import com.todotchi.backend.entity.Todo;
 import com.todotchi.backend.service.TodoService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 
 @RestController
@@ -81,6 +83,48 @@ public class TodoController {
     @GetMapping("/todos/done")
     public List<Todo> getDoneTodos() {
         return service.findByIsDoneTrueOrderByDueDateDesc();
+    }
+
+    /**
+     * Updates a To-do item of the logged-in user.
+     *
+     * @param id   the unique identifier of the To-do item
+     * @param body the new values (title, dueDate, category, workload)
+     * @return 200 with the updated To-do, 403 if it belongs to another user, 404 if it does not exist
+     */
+    @PutMapping("/todos/{id}")
+    public ResponseEntity<Todo> updateTodo(@PathVariable int id, @RequestBody ToDoDto body) {
+        String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+        Optional<Todo> todo = service.findById(id);
+        if (todo.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        if (!todo.get().getMail().equals(mail)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+        Todo updated = service.updateTodo(todo.get(), body.getTitle(), body.getDueDate(),
+                body.getCategory(), body.getWorkload());
+        return ResponseEntity.ok(updated);
+    }
+
+    /**
+     * Deletes a To-do item of the logged-in user.
+     *
+     * @param id the unique identifier of the To-do item
+     * @return 204 if deleted, 403 if it belongs to another user, 404 if it does not exist
+     */
+    @DeleteMapping("/todos/{id}")
+    public ResponseEntity<Void> deleteTodo(@PathVariable int id) {
+        String mail = SecurityContextHolder.getContext().getAuthentication().getName();
+        Optional<Todo> todo = service.findById(id);
+        if (todo.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        if (!todo.get().getMail().equals(mail)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+        service.deleteTodo(todo.get());
+        return ResponseEntity.noContent().build();
     }
 }
 

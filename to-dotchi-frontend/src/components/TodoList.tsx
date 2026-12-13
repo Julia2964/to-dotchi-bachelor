@@ -6,45 +6,54 @@ interface TodoListProps {
     todos: Todo[];
     handleDone: (id: number) => void;
     onAddClick: () => void;
+    onEdit: (todo: Todo) => void;
+    onDelete: (id: number) => void;
 }
 
 
-const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) => {
+const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick, onEdit, onDelete}) => {
     return (
         <div className="todo-side">
             <div className="todo-header">
                 <h2 className="todo-title">MY TO-DOS:</h2>
-                    <button
-                        className="addButton"
-                        onClick={onAddClick}
-                    >New To-Do</button>
+                <button
+                    className="addButton"
+                    onClick={onAddClick}
+                >New To-Do</button>
             </div>
             <IonList className="todo-list">
-            {todos.map((todo) => (
-                <IonItem key={todo.id}>
-                    <IonCheckbox
-                        justify="space-between"
-                        checked={todo.isDone}
-                        onIonChange={() => handleDone(todo.id)}
-                    >
-                        <div>
-                            <strong>{todo.title}</strong><br/>
-                            {todo.dueDate && (
-                                <small>
-                                    Due: {new Date(todo.dueDate).toLocaleDateString()}
-                                </small>
-                            )}<br/>
-                            <small>Category: {todo.category}  </small>
-                            <span className="coin-display" style={{verticalAlign: 'middle'}}>
+                {todos.map((todo) => (
+                    <IonItem key={todo.id}>
+                        <IonCheckbox
+                            justify="space-between"
+                            checked={todo.isDone}
+                            onIonChange={() => handleDone(todo.id)}
+                        >
+                            <div>
+                                <strong>{todo.title}</strong><br/>
+                                {todo.dueDate && (
+                                    <small>
+                                        Due: {new Date(todo.dueDate).toLocaleDateString()}
+                                    </small>
+                                )}<br/>
+                                <small>Category: {todo.category}  </small>
+                                <span className="coin-display" style={{verticalAlign: 'middle'}}>
                                 <img src="/icons/coin.png" alt="Coin" className="coin-icon-todo"/>
                                 <span className="coin-amount-todo">
                                     {todo.workload === 1 ? 1 : todo.workload === 2 ? 2 : 3}
                                 </span>
                             </span>
+                            </div>
+                        </IonCheckbox>
+                        {/* outside the IonCheckbox, so clicking a button does not mark the to-do as done */}
+                        <div slot="end" className="todo-actions">
+                            <button className="todo-action-button" aria-label="Edit to-do"
+                                    onClick={(e) => { e.stopPropagation(); onEdit(todo); }}>✏️</button>
+                            <button className="todo-action-button" aria-label="Delete to-do"
+                                    onClick={(e) => { e.stopPropagation(); onDelete(todo.id); }}>🗑️</button>
                         </div>
-                    </IonCheckbox>
-                </IonItem>
-            ))}
+                    </IonItem>
+                ))}
             </IonList>
         </div>
     );

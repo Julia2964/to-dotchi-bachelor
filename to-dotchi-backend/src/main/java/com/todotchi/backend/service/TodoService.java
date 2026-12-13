@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 
 @Service
@@ -88,6 +89,38 @@ public class TodoService {
      */
     public List<Todo> findByIsDoneTrueOrderByDueDateDesc() {
         return repo.findByIsDoneTrueOrderByDueDateDesc();
+    }
+
+    /**
+     * Finds a To-do item by its ID.
+     *
+     * @param id the unique identifier of the To-do item
+     * @return the To-do, or an empty Optional if it does not exist
+     */
+    public Optional<Todo> findById(int id) {
+        return repo.findById(id);
+    }
+
+    /**
+     * Updates title, due date, category and workload of a To-do item.
+     *
+     * @return the saved To-do object
+     */
+    public Todo updateTodo(Todo todo, String title, LocalDateTime dueDate, Todo.Category category, int workload) {
+        todo.setTitle(title);
+        todo.setDueDateTime(dueDate);
+        todo.setCategory(category);
+        todo.setWorkload(workload);
+        return repo.save(todo);
+    }
+
+    /**
+     * Deletes a To-do item.
+     *
+     * @param todo the To-do to delete
+     */
+    public void deleteTodo(Todo todo) {
+        repo.delete(todo);
     }
 
 }

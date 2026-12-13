@@ -52,7 +52,7 @@ export const addTodo = async (todo: {
     dueDate: string | null;
     category: string;
     workload: number;
-    }) =>{
+}) =>{
     const token = localStorage.getItem("token");
 
     if (!token) {
@@ -60,29 +60,29 @@ export const addTodo = async (todo: {
         return;
     }
 
-        const newTodo = {
-            ...todo,
-            isDone: false
-        };
+    const newTodo = {
+        ...todo,
+        isDone: false
+    };
 
-        try {
-            const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    "Authorization": `Bearer ${token}`
-                },
-                body: JSON.stringify(newTodo),
-            });
+    try {
+        const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify(newTodo),
+        });
 
-            if (response.ok) {
-                console.log('To-Do added successfully!');
-            } else {
-                console.error('Request Error while saving To-Do, missing Todo Parameters?');
-            }
-        } catch (error) {
-            console.error(error,"Oops, something went wrong.");
+        if (response.ok) {
+            console.log('To-Do added successfully!');
+        } else {
+            console.error('Request Error while saving To-Do, missing Todo Parameters?');
         }
+    } catch (error) {
+        console.error(error,"Oops, something went wrong.");
+    }
 };
 
 
@@ -133,5 +133,73 @@ export const handleDone = async (
         }
     } catch (error) {
         console.error("Error updating todos:", error);
+    }
+};
+
+
+
+/**
+ * Updates a to-do item by sending a PUT request with the new values.
+ *
+ * @param id the ID of the to-do item
+ * @param todo the new values of the to-do item
+ * @returns true if the to-do was updated
+ */
+export const updateTodo = async (id: number, todo: {
+    title: string;
+    dueDate: string | null;
+    category: string;
+    workload: number;
+}): Promise<boolean> => {
+    const token = localStorage.getItem("token");
+    if (!token) {
+        console.error("no token in localStorage");
+        return false;
+    }
+    try {
+        const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify(todo),
+        });
+        if (!response.ok) {
+            console.error('Error while updating To-Do:', response.status);
+        }
+        return response.ok;
+    } catch (error) {
+        console.error(error, "Oops, something went wrong.");
+        return false;
+    }
+};
+
+/**
+ * Deletes a to-do item by sending a DELETE request.
+ *
+ * @param id the ID of the to-do item
+ * @returns true if the to-do was deleted
+ */
+export const deleteTodo = async (id: number): Promise<boolean> => {
+    const token = localStorage.getItem("token");
+    if (!token) {
+        console.error("no token in localStorage");
+        return false;
+    }
+    try {
+        const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos/${id}`, {
+            method: 'DELETE',
+            headers: {
+                "Authorization": `Bearer ${token}`
+            },
+        });
+        if (!response.ok) {
+            console.error('Error while deleting To-Do:', response.status);
+        }
+        return response.ok;
+    } catch (error) {
+        console.error(error, "Oops, something went wrong.");
+        return false;
     }
 };

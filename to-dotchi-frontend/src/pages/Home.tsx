@@ -7,7 +7,7 @@ import { updateOutfitInBackend } from '../api/closetService';
 import ToDotchiStatus from "../components/ToDotchiStatus";
 import ShopModal from "../components/ShopModal";
 import {Item, ToDotchi, Todo, Category, ClosetCategory, WornItems, ClosetItem} from "../models/types";
-import {fetchTodosFromAPI, handleDone} from '../api/todoService';
+import {fetchTodosFromAPI, handleDone, deleteTodo} from '../api/todoService';
 import {fetchItemsFromAPI} from "../api/shopService";
 import AddTodoModal from '../components/AddTodoModal';
 import TodoList from '../components/TodoList';
@@ -35,6 +35,7 @@ const Home: React.FC = () => {
     const [selectedCategory, setSelectedCategory] = useState<Category>('food');
     const [currentCategory, setCurrentCategory] = useState<ClosetCategory>('hat');
     const [todos, setTodos] = useState<Todo[]>([]);
+    const [editTodo, setEditTodo] = useState<Todo | undefined>(undefined);
     const [item, setItem] = useState<Item[]>([]);
     const [toDotchi, setToDotchi] = useState<ToDotchi>();
     const [wornItems, setWornItems] = useState<WornItems>({});
@@ -241,12 +242,19 @@ const Home: React.FC = () => {
                                             <div className="todo-part">
                                                 <AddTodoModal
                                                     isOpen={showModal}
-                                                    onClose={() => setShowModal(false)}
-                                                    onAdd={loadTodos}/>
+                                                    onClose={() => { setShowModal(false); setEditTodo(undefined); }}
+                                                    onAdd={loadTodos}
+                                                    todo={editTodo}/>
                                                 <TodoList
                                                     todos={todos}
                                                     handleDone={(id) => handleDone(id, setTodos, setToDotchi, triggerHappyFace)}
-                                                    onAddClick={() => setShowModal(true)}/>
+                                                    onAddClick={() => { setEditTodo(undefined); setShowModal(true); }}
+                                                    onEdit={(todo) => { setEditTodo(todo); setShowModal(true); }}
+                                                    onDelete={async (id) => {
+                                                        if (await deleteTodo(id)) {
+                                                            setTodos(prev => prev.filter(t => t.id !== id));
+                                                        }
+                                                    }}/>
                                                 <IonButton className="achieved-button" fill="clear"
                                                            onClick={() => setShowHistoryModal(true)}>
                                                     History
