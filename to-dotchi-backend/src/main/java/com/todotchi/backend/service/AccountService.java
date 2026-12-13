@@ -63,14 +63,14 @@ public class AccountService {
         String token = jwtService.generateToken(mail);
 
         //creates todos for test user
-        boolean hasTodos = todoRepository.existsByMail(mail);
+        boolean hasTodos = todoRepository.existsByAccount(acc);
         if (!hasTodos && mail.equals("testuser@example.com")) {
             LocalDateTime now = LocalDateTime.now();
 
-            Todo todo1 = new Todo("Friseurtermin ausmachen.", now.plusDays(1), Todo.Category.other_stuff, 2, false, mail);
-            Todo todo2 = new Todo("Data Mining lernen.", now.plusDays(2), Todo.Category.studying, 3, false, mail);
-            Todo todo3 = new Todo("Joggen gehen.", now.plusDays(2), Todo.Category.sport, 1, false, mail);
-            Todo todo4 = new Todo("Staubsaugen.", now.plusDays(2), Todo.Category.household, 2, false, mail);
+            Todo todo1 = new Todo("Friseurtermin ausmachen.", now.plusDays(1), Todo.Category.other_stuff, 2, false, acc);
+            Todo todo2 = new Todo("Data Mining lernen.", now.plusDays(2), Todo.Category.studying, 3, false, acc);
+            Todo todo3 = new Todo("Joggen gehen.", now.plusDays(2), Todo.Category.sport, 1, false, acc);
+            Todo todo4 = new Todo("Staubsaugen.", now.plusDays(2), Todo.Category.household, 2, false, acc);
 
             todoRepository.saveAll(List.of(todo1, todo2, todo3, todo4));
             logger.info("Standard-Todos for user '" + mail + "' created.");
@@ -140,7 +140,7 @@ public class AccountService {
     @Transactional
     public void resetAccountData(Account account) {
             closetRepository.deleteByUser(account);
-            todoRepository.deleteByMail(account.getMail());
+            todoRepository.deleteByAccount(account);
             toDotchiRepository.deleteByOwner(account);
     }
 }
