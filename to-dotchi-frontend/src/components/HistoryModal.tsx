@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {IonModal, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonButton, IonText} from '@ionic/react';
 import { DoneTodo } from '../models/types';
+import { env } from '../env';
 
 interface HistoryModalProps {
     isOpen: boolean;
@@ -21,7 +22,7 @@ const HistoryModal: React.FC<HistoryModalProps> = ({ isOpen, onClose }) => {
     const fetchDoneTodos = async () => {
         setLoading(true);
         try {
-            const response = await fetch('/api/todos/done', {
+            const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos/done`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
