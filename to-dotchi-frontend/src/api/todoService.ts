@@ -90,6 +90,78 @@ export const addTodo = async (todo: {
 
 
 /**
+ * Updates an existing to-do item by sending a PUT request to the API.
+ *
+ * @param id   the unique identifier of the to-do item to be updated
+ * @param todo the updated to-do values (title, dueDate, category, workload)
+ * @returns true if the update was successful, false otherwise
+ */
+export const updateTodo = async (id: number, todo: {
+    title: string;
+    dueDate: string | null;
+    category: string;
+    workload: number;
+    }): Promise<boolean> => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        console.error("no token in localStorage");
+        return false;
+    }
+
+    try {
+        const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify(todo),
+        });
+
+        if (!response.ok) {
+            console.error('Error while updating To-Do:', response.status);
+        }
+        return response.ok;
+    } catch (error) {
+        console.error(error, "Oops, something went wrong while updating the To-Do.");
+        return false;
+    }
+};
+
+/**
+ * Deletes a to-do item by sending a DELETE request to the API.
+ *
+ * @param id the unique identifier of the to-do item to be deleted
+ * @returns true if the deletion was successful, false otherwise
+ */
+export const deleteTodo = async (id: number): Promise<boolean> => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        console.error("no token in localStorage");
+        return false;
+    }
+
+    try {
+        const response = await fetch(`${env.VITE_API_BASE_URL}/api/todos/${id}`, {
+            method: 'DELETE',
+            headers: {
+                "Authorization": `Bearer ${token}`
+            },
+        });
+
+        if (!response.ok) {
+            console.error('Error while deleting To-Do:', response.status);
+        }
+        return response.ok;
+    } catch (error) {
+        console.error(error, "Oops, something went wrong while deleting the To-Do.");
+        return false;
+    }
+};
+
+/**
  * Asynchronous function to mark a to-do item as done by its ID.
  * It sends a PUT request to the corresponding API endpoint and removes the to-do item
  * from the state upon successful completion.
