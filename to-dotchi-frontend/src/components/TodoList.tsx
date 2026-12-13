@@ -6,10 +6,12 @@ interface TodoListProps {
     todos: Todo[];
     handleDone: (id: number) => void;
     onAddClick: () => void;
+    onEditClick: (todo: Todo) => void;
+    onDeleteClick: (id: number) => void;
 }
 
 
-const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) => {
+const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick, onEditClick, onDeleteClick}) => {
     return (
         <div className="todo-side">
             <div className="todo-header">
@@ -43,6 +45,18 @@ const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) => 
                             </span>
                         </div>
                     </IonCheckbox>
+                    <div className="todo-actions">
+                        <button
+                            className="todo-edit-button"
+                            aria-label="Edit to-do"
+                            onClick={() => onEditClick(todo)}
+                        >✏️</button>
+                        <button
+                            className="todo-delete-button"
+                            aria-label="Delete to-do"
+                            onClick={() => onDeleteClick(todo.id)}
+                        >🗑️</button>
+                    </div>
                 </IonItem>
             ))}
             </IonList>
