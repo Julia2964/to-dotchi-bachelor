@@ -18,6 +18,7 @@ public interface TodoRepository extends JpaRepository<Todo, Integer> {
     List<Todo> findByIsDoneFalse();
     List<Todo> findByIsDoneFalseAndMail(String mail);
     List<Todo> findByIsDoneTrueOrderByDueDateDesc();
+    List<Todo> findByIsDoneTrueAndMailOrderByDueDateDesc(String mail);
     void deleteByMail(String mail);
     boolean existsByMail(String mail);
 }

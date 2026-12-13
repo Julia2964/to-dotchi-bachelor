@@ -82,12 +82,14 @@ public class TodoService {
     }
 
     /**
-     * Retrieves all to-do items that have been marked as completed (isDone = true).
+     * Retrieves all to-do items of the user with the given mail
+     * that have been marked as completed (isDone = true).
      *
-     * @return a list of {@link Todo} objects that are completed
+     * @param mail the mail of the logged-in user
+     * @return a list of {@link Todo} objects that are completed and belong to the user
      */
-    public List<Todo> findByIsDoneTrueOrderByDueDateDesc() {
-        return repo.findByIsDoneTrueOrderByDueDateDesc();
+    public List<Todo> findByIsDoneTrueOrderByDueDateDesc(String mail) {
+        return repo.findByIsDoneTrueAndMailOrderByDueDateDesc(mail);
     }
 
 }
