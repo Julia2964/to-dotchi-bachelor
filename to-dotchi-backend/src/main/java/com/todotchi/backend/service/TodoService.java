@@ -63,6 +63,7 @@ public class TodoService {
 
         if (!todo.isDone()) {
             todo.setDone(true);
+            todo.setCompletedAt(LocalDateTime.now());
 
             // Hole ToDotchi des Nutzers
             Account account = accountRepository.findByMail(mail)
