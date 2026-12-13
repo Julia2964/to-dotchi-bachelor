@@ -38,7 +38,9 @@ public class TodoService {
      * @return the saved To-do object
      */
     public Todo addTodo(String title, LocalDateTime dueDate, Todo.Category category, Integer workload, boolean isDone, String mail) {
-        return repo.save(new Todo(title, dueDate, category, workload, isDone, mail));
+        Account account = accountRepository.findByMail(mail)
+                .orElseThrow(() -> new RuntimeException("Account not found"));
+        return repo.save(new Todo(title, dueDate, category, workload, isDone, account));
     }
 
     /**
@@ -47,7 +49,9 @@ public class TodoService {
      * @return a list of all To-do objects
      */
     public List<Todo> findByIsDoneFalse(String mail) {
-        return repo.findByIsDoneFalseAndMail(mail);
+        Account account = accountRepository.findByMail(mail)
+                .orElseThrow(() -> new RuntimeException("Account not found"));
+        return repo.findByIsDoneFalseAndAccount(account);
     }
 
     /**
@@ -57,16 +61,17 @@ public class TodoService {
      * @return the updated To-do object with its completion status set to true
      */
     public Todo markAsDone(int id, String mail) {
+        Account account = accountRepository.findByMail(mail)
+                .orElseThrow(() -> new RuntimeException("Account not found"));
+
         Todo todo = repo.findById(id)
-                .filter(t -> t.getMail().equals(mail))
+                .filter(t -> t.getAccount().getId() == account.getId())
                 .orElseThrow(() -> new RuntimeException("Todo not found"));
 
         if (!todo.isDone()) {
             todo.setDone(true);
 
             // Hole ToDotchi des Nutzers
-            Account account = accountRepository.findByMail(mail)
-                    .orElseThrow(() -> new RuntimeException("Account not found"));
             ToDotchi toDotchi = toDotchiRepository.findByOwner(account)
                     .orElseThrow(() -> new RuntimeException("ToDotchi not found"));
 

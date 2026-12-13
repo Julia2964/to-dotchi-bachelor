@@ -63,7 +63,7 @@ public class AccountService {
         String token = jwtService.generateToken(mail);
 
         //creates todos for test user
-        boolean hasTodos = todoRepository.existsByMail(mail);
+        boolean hasTodos = todoRepository.existsByAccount(acc);
         if (!hasTodos && mail.equals("testuser@example.com")) {
             LocalDateTime now = LocalDateTime.now();
 
@@ -140,7 +140,7 @@ public class AccountService {
     @Transactional
     public void resetAccountData(Account account) {
             closetRepository.deleteByUser(account);
-            todoRepository.deleteByMail(account.getMail());
+            todoRepository.deleteByAccount(account);
             toDotchiRepository.deleteByOwner(account);
     }
 }
