@@ -104,7 +104,7 @@ const AddTodoModal: React.FC<AddTodoModalProps> = ({ isOpen, onClose, onAdd, tod
                     <IonInput className="custom-select"
                               placeholder="Enter your task..."
                               value={title}
-                              onIonChange={(e) => setTitle(e.detail.value!)} />
+                              onIonInput={(e) => setTitle(e.detail.value ?? '')} />
                 </IonItem>
 
                 <h6 className="ion-margin-bottom">Workload:</h6>
