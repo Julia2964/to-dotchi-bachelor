@@ -1,15 +1,17 @@
 import React from 'react';
-import {IonCheckbox, IonItem, IonList} from '@ionic/react';
+import {IonButton, IonCheckbox, IonItem, IonList} from '@ionic/react';
 import { Todo } from '../models/types';
 
 interface TodoListProps {
     todos: Todo[];
     handleDone: (id: number) => void;
     onAddClick: () => void;
+    onEditClick: (todo: Todo) => void;
+    onDeleteClick: (id: number) => void;
 }
 
 
-const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) => {
+const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick, onEditClick, onDeleteClick}) => {
     return (
         <div className="todo-side">
             <div className="todo-header">
@@ -43,6 +45,16 @@ const TodoList: React.FC<TodoListProps> = ({ todos, handleDone, onAddClick}) => 
                             </span>
                         </div>
                     </IonCheckbox>
+                    {!todo.isDone && (
+                        <IonButton fill="clear" aria-label="Edit to-do" onClick={() => onEditClick(todo)}>
+                            ✏️
+                        </IonButton>
+                    )}
+                    {!todo.isDone && (
+                        <IonButton fill="clear" aria-label="Delete to-do" onClick={() => onDeleteClick(todo.id)}>
+                            🗑️
+                        </IonButton>
+                    )}
                 </IonItem>
             ))}
             </IonList>
