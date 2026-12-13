@@ -35,10 +35,13 @@ public class TodoService {
      * @param dueDate  the due date of the to-do item, represented as a string
      * @param category the category associated with the to-do item
      * @param workload the workload associated with the to-do item, represented as an integer
+     * @param mail     the mail of the account the to-do belongs to
      * @return the saved To-do object
      */
     public Todo addTodo(String title, LocalDateTime dueDate, Todo.Category category, Integer workload, boolean isDone, String mail) {
-        return repo.save(new Todo(title, dueDate, category, workload, isDone, mail));
+        Account account = accountRepository.findByMail(mail)
+                .orElseThrow(() -> new RuntimeException("Account not found"));
+        return repo.save(new Todo(title, dueDate, category, workload, isDone, account));
     }
 
     /**
@@ -47,7 +50,7 @@ public class TodoService {
      * @return a list of all To-do objects
      */
     public List<Todo> findByIsDoneFalse(String mail) {
-        return repo.findByIsDoneFalseAndMail(mail);
+        return repo.findByIsDoneFalseAndAccount_Mail(mail);
     }
 
     /**
@@ -58,16 +61,14 @@ public class TodoService {
      */
     public Todo markAsDone(int id, String mail) {
         Todo todo = repo.findById(id)
-                .filter(t -> t.getMail().equals(mail))
+                .filter(t -> t.getAccount().getMail().equals(mail))
                 .orElseThrow(() -> new RuntimeException("Todo not found"));
 
         if (!todo.isDone()) {
             todo.setDone(true);
 
             // Hole ToDotchi des Nutzers
-            Account account = accountRepository.findByMail(mail)
-                    .orElseThrow(() -> new RuntimeException("Account not found"));
-            ToDotchi toDotchi = toDotchiRepository.findByOwner(account)
+            ToDotchi toDotchi = toDotchiRepository.findByOwner(todo.getAccount())
                     .orElseThrow(() -> new RuntimeException("ToDotchi not found"));
 
             // Workload als Belohnung

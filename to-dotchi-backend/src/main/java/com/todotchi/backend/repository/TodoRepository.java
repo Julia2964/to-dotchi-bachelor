@@ -16,9 +16,9 @@ import java.util.Optional;
 public interface TodoRepository extends JpaRepository<Todo, Integer> {
     Optional<Todo> findById(int id);
     List<Todo> findByIsDoneFalse();
-    List<Todo> findByIsDoneFalseAndMail(String mail);
+    List<Todo> findByIsDoneFalseAndAccount_Mail(String mail);
     List<Todo> findByIsDoneTrueOrderByDueDateDesc();
-    void deleteByMail(String mail);
-    boolean existsByMail(String mail);
+    void deleteByAccount(Account account);
+    boolean existsByAccount(Account account);
 }
 
